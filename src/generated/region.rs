@@ -160,6 +160,15 @@ impl<'py> Region<'py> {
     pub fn set_active_panel_category(&self, v: RegionPanelCategoryItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "active_panel_category"), v)
     }
+    /// Live search filtering string.
+    pub fn get_search_filter(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "search_filter"))?;
+        x.extract()
+    }
+    /// Live search filtering string.
+    pub fn set_search_filter(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "search_filter"), v)
+    }
     /// tag_redraw.
     pub fn tag_redraw(
         &self,

@@ -121,12 +121,12 @@ bpy_struct!(
 );
 impl<'py> IsID<'py> for Library<'py> {}
 impl<'py> Library<'py> {
-    /// Path to the library .blend file.
+    /// Path to the library .blend file. WARNING: Typically, this value should be considered read-only, changing this path without proper processing afterwards can leave Blender data in an invalid state.
     pub fn get_filepath(&self) -> PyResult<String> {
         let x = self.bound().getattr(intern!(self.bound().py(), "filepath"))?;
         x.extract()
     }
-    /// Path to the library .blend file.
+    /// Path to the library .blend file. WARNING: Typically, this value should be considered read-only, changing this path without proper processing afterwards can leave Blender data in an invalid state.
     pub fn set_filepath(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "filepath"), v)
     }
@@ -149,12 +149,12 @@ impl<'py> Library<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "version"))?;
         x.extract()
     }
-    /// True if this library contains library overrides that are linked in current blendfile, and that had to be recursively resynced on load (it is recommended to open and re-save that library blendfile then).
+    /// True if this library contains library overrides that are linked in current blend-file, and that had to be recursively resynced on load (it is recommended to open and re-save that library blend-file then).
     pub fn get_needs_liboverride_resync(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "needs_liboverride_resync"))?;
         x.extract()
     }
-    /// True if this library contains library overrides that are linked in current blendfile, and that had to be recursively resynced on load (it is recommended to open and re-save that library blendfile then).
+    /// True if this library contains library overrides that are linked in current blend-file, and that had to be recursively resynced on load (it is recommended to open and re-save that library blend-file then).
     pub fn set_needs_liboverride_resync(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "needs_liboverride_resync"), v)
     }

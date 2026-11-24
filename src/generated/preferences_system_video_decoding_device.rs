@@ -16,48 +16,52 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum SequencerToolSettingsOverlapMode {
-    /// Move strips so transformed strips fit.
-    Expand,
-    /// Trim or split strips to resolve overlap.
-    Overwrite,
-    /// Move transformed strips to nearest free space to resolve overlap.
-    Shuffle,
+pub enum PreferencesSystemVideoDecodingDevice {
+    /// Use the first device that supports the video.
+    Automatic,
+    Videotoolbox,
+    D3D11Va,
+    Cuda,
+    Vulkan,
 }
-impl SequencerToolSettingsOverlapMode {
+impl PreferencesSystemVideoDecodingDevice {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::Expand => "EXPAND",
-            Self::Overwrite => "OVERWRITE",
-            Self::Shuffle => "SHUFFLE",
+            Self::Automatic => "AUTOMATIC",
+            Self::Videotoolbox => "VIDEOTOOLBOX",
+            Self::D3D11Va => "D3D11VA",
+            Self::Cuda => "CUDA",
+            Self::Vulkan => "VULKAN",
         }
     }
 }
-impl std::fmt::Display for SequencerToolSettingsOverlapMode {
+impl std::fmt::Display for PreferencesSystemVideoDecodingDevice {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for SequencerToolSettingsOverlapMode {
+impl std::str::FromStr for PreferencesSystemVideoDecodingDevice {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "EXPAND" => Ok(Self::Expand),
-            "OVERWRITE" => Ok(Self::Overwrite),
-            "SHUFFLE" => Ok(Self::Shuffle),
-            _ => Err(PyValueError::new_err(format!("invalid SequencerToolSettingsOverlapMode: '{s}'"))),
+            "AUTOMATIC" => Ok(Self::Automatic),
+            "VIDEOTOOLBOX" => Ok(Self::Videotoolbox),
+            "D3D11VA" => Ok(Self::D3D11Va),
+            "CUDA" => Ok(Self::Cuda),
+            "VULKAN" => Ok(Self::Vulkan),
+            _ => Err(PyValueError::new_err(format!("invalid PreferencesSystemVideoDecodingDevice: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for SequencerToolSettingsOverlapMode {
+impl<'a, 'py> FromPyObject<'a, 'py> for PreferencesSystemVideoDecodingDevice {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a SequencerToolSettingsOverlapMode {
+impl<'a, 'py> IntoPyObject<'py> for &'a PreferencesSystemVideoDecodingDevice {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -65,7 +69,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a SequencerToolSettingsOverlapMode {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for SequencerToolSettingsOverlapMode {
+impl<'py> IntoPyObject<'py> for PreferencesSystemVideoDecodingDevice {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

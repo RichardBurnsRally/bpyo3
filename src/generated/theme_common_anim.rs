@@ -20,11 +20,11 @@ bpy_struct!(
     ThemeCommonAnim, ThemeCommonAnimPy, "ThemeCommonAnim"
 );
 impl<'py> ThemeCommonAnim<'py> {
-    pub fn get_playhead(&self) -> PyResult<[f32; 3]> {
+    pub fn get_playhead(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "playhead"))?;
         x.extract()
     }
-    pub fn set_playhead(&self, v: [f32; 3]) -> PyResult<()> {
+    pub fn set_playhead(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "playhead"), v)
     }
     /// Color of preview range overlay.

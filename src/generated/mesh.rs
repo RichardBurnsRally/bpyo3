@@ -596,7 +596,7 @@ impl<'py> Mesh<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "polygon_normals"))?;
         x.extract()
     }
-    /// The "slit" normal direction of each face corner, influenced by vertex normals, sharp faces, sharp edges, and custom normals. May be empty..
+    /// The "split" normal direction of each face corner, influenced by vertex normals, sharp faces, sharp edges, and custom normals. May be empty..
     pub fn get_corner_normals(&self) -> PyResult<BpyPropCollection<'py, MeshNormalValue<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "corner_normals"))?;
         x.extract()

@@ -17,15 +17,13 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum GeometryNodeSortElementsDomain {
-    /// Attribute on point.
+    /// Vertex or point.
     Point,
-    /// Attribute on mesh edge.
+    /// Mesh edge.
     Edge,
-    /// Attribute on mesh faces.
+    /// Mesh face.
     Face,
-    /// Attribute on spline.
     Curve,
-    /// Attribute on instance.
     Instance,
 }
 impl GeometryNodeSortElementsDomain {

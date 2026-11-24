@@ -168,6 +168,24 @@ impl<'py> Preferences<'py> {
     pub fn set_use_preferences_save(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_preferences_save"), v)
     }
+    /// Save projects automatically on exit and when saving or switching blend files.
+    pub fn get_use_project_auto_save(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_project_auto_save"))?;
+        x.extract()
+    }
+    /// Save projects automatically on exit and when saving or switching blend files.
+    pub fn set_use_project_auto_save(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_project_auto_save"), v)
+    }
+    /// On startup, automatically re-open the project that was last open when Blender was closed.
+    pub fn get_use_project_remember(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_project_remember"))?;
+        x.extract()
+    }
+    /// On startup, automatically re-open the project that was last open when Blender was closed.
+    pub fn set_use_project_remember(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_project_remember"), v)
+    }
     /// Preferences have changed.
     pub fn get_is_dirty(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "is_dirty"))?;

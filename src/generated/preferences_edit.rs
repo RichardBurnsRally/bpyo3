@@ -299,6 +299,24 @@ impl<'py> PreferencesEdit<'py> {
     pub fn set_connect_strips_by_default(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "connect_strips_by_default"), v)
     }
+    /// When slipping or adjusting handles, clamp movement to the underlying content bounds by default to avoid producing extra hold frames or silence.
+    pub fn get_clamp_strips_by_default(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "clamp_strips_by_default"))?;
+        x.extract()
+    }
+    /// When slipping or adjusting handles, clamp movement to the underlying content bounds by default to avoid producing extra hold frames or silence.
+    pub fn set_clamp_strips_by_default(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "clamp_strips_by_default"), v)
+    }
+    /// Duration of newly added strips that have no inherent length, such as color, text and image strips.
+    pub fn get_default_strip_length(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "default_strip_length"))?;
+        x.extract()
+    }
+    /// Duration of newly added strips that have no inherent length, such as color, text and image strips.
+    pub fn set_default_strip_length(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "default_strip_length"), v)
+    }
     /// Causes mesh data to be duplicated with the object.
     pub fn get_use_duplicate_mesh(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_duplicate_mesh"))?;

@@ -50,6 +50,18 @@ impl<'py> ShaderNodeVectorTransform<'py> {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum ShaderNodeVectorTransformInputNodeSocketInt {
+    LightIndex,
+}
+impl<'py> IndexedNodeSocket<'py> for ShaderNodeVectorTransformInputNodeSocketInt {
+    type SocketType = NodeSocketInt<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::LightIndex => 0,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeVectorTransformInputNodeSocketVector {
     Vector,
 }
@@ -57,7 +69,7 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeVectorTransformInputNodeSocketVec
     type SocketType = NodeSocketVector<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Vector => 0,
+            Self::Vector => 1,
         }
     }
 }
@@ -73,5 +85,6 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeVectorTransformOutputNodeSocketVe
         }
     }
 }
+impl<'py> HasInputSocket<'py, ShaderNodeVectorTransformInputNodeSocketInt> for ShaderNodeVectorTransform<'py> {}
 impl<'py> HasInputSocket<'py, ShaderNodeVectorTransformInputNodeSocketVector> for ShaderNodeVectorTransform<'py> {}
 impl<'py> HasOutputSocket<'py, ShaderNodeVectorTransformOutputNodeSocketVector> for ShaderNodeVectorTransform<'py> {}

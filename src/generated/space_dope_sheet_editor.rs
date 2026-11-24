@@ -201,6 +201,15 @@ impl<'py> SpaceDopeSheetEditor<'py> {
     pub fn set_cache_smoke(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "cache_smoke"), v)
     }
+    /// Show the interactive compositor playback cache.
+    pub fn get_cache_compositor(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "cache_compositor"))?;
+        x.extract()
+    }
+    /// Show the interactive compositor playback cache.
+    pub fn set_cache_compositor(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "cache_compositor"), v)
+    }
     /// Show the active object's simulation nodes cache and bake data.
     pub fn get_cache_simulation_nodes(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "cache_simulation_nodes"))?;

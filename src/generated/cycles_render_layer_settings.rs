@@ -110,6 +110,15 @@ impl<'py> CyclesRenderLayerSettings<'py> {
     pub fn set_denoising_store_passes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "denoising_store_passes"), v)
     }
+    /// Store the denoising motion passes, for temporal denoisers.
+    pub fn get_denoising_store_motion_passes(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_store_motion_passes"))?;
+        x.extract()
+    }
+    /// Store the denoising motion passes, for temporal denoisers.
+    pub fn set_denoising_store_motion_passes(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "denoising_store_motion_passes"), v)
+    }
     /// Follow reflections for the denoising feature passes.
     pub fn get_denoising_pass_follow_reflections(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "denoising_pass_follow_reflections"))?;
@@ -127,5 +136,14 @@ impl<'py> CyclesRenderLayerSettings<'py> {
     /// Use roughness-based weighting of the albedo for the denoising feature passes.
     pub fn set_denoising_pass_use_albedo_roughness_weighting(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "denoising_pass_use_albedo_roughness_weighting"), v)
+    }
+    /// Unique name used in the code and scripting.
+    pub fn get_name(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
+        x.extract()
+    }
+    /// Unique name used in the code and scripting.
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
 }

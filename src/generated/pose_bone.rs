@@ -1844,6 +1844,24 @@ impl<'py> PoseBone<'py> {
         let result = self.bound().call_method(intern!(py, "bl_system_properties_get"), args, Some(&kwargs))?;
         Ok(result.extract()?)
     }
+    /// Changes the rotation mode and converts all actions used by that bone to match that new mode.
+    pub fn convert_rotation_mode(
+        &self,
+        rotation_mode: ObjectRotationModeItems,
+        bake: Option<bool>,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+            rotation_mode,
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = bake {
+            kwargs.set_item(intern!(py, "bake"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "convert_rotation_mode"), args, Some(&kwargs))?;
+        Ok(())
+    }
     /// Calculate bone envelope at given point.
     pub fn evaluate_envelope(
         &self,

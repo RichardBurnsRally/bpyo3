@@ -19,7 +19,9 @@ pub enum GetUserExtensionRepoTarget {
     UseCache(Vec<bool>),
     Enabled(Vec<bool>),
     UseSyncOnStartup(Vec<bool>),
+    ShowExpanded(Vec<bool>),
     UseAccessToken(Vec<bool>),
+    UseAccessTokenForAssetLibraries(Vec<bool>),
     UseCustomDirectory(Vec<bool>),
     UseRemoteUrl(Vec<bool>),
 }
@@ -27,7 +29,9 @@ pub enum SetUserExtensionRepoTarget {
     UseCache(Vec<bool>),
     Enabled(Vec<bool>),
     UseSyncOnStartup(Vec<bool>),
+    ShowExpanded(Vec<bool>),
     UseAccessToken(Vec<bool>),
+    UseAccessTokenForAssetLibraries(Vec<bool>),
     UseCustomDirectory(Vec<bool>),
     UseRemoteUrl(Vec<bool>),
 }
@@ -41,7 +45,9 @@ impl BpyPropCollectionTarget for GetUserExtensionRepoTarget {
             Self::UseCache(_) => "use_cache".into(),
             Self::Enabled(_) => "enabled".into(),
             Self::UseSyncOnStartup(_) => "use_sync_on_startup".into(),
+            Self::ShowExpanded(_) => "show_expanded".into(),
             Self::UseAccessToken(_) => "use_access_token".into(),
+            Self::UseAccessTokenForAssetLibraries(_) => "use_access_token_for_asset_libraries".into(),
             Self::UseCustomDirectory(_) => "use_custom_directory".into(),
             Self::UseRemoteUrl(_) => "use_remote_url".into(),
         }
@@ -51,7 +57,9 @@ impl BpyPropCollectionTarget for GetUserExtensionRepoTarget {
             Self::UseCache(v) => TargetValues::Bool(v.as_slice()),
             Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSyncOnStartup(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAccessToken(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAccessTokenForAssetLibraries(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRemoteUrl(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -61,7 +69,9 @@ impl BpyPropCollectionTarget for GetUserExtensionRepoTarget {
             Self::UseCache(_) => TargetValuesMut::Staged,
             Self::Enabled(_) => TargetValuesMut::Staged,
             Self::UseSyncOnStartup(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
             Self::UseAccessToken(_) => TargetValuesMut::Staged,
+            Self::UseAccessTokenForAssetLibraries(_) => TargetValuesMut::Staged,
             Self::UseCustomDirectory(_) => TargetValuesMut::Staged,
             Self::UseRemoteUrl(_) => TargetValuesMut::Staged,
         }
@@ -89,9 +99,23 @@ impl BpyPropCollectionTarget for GetUserExtensionRepoTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::ShowExpanded(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserExtensionRepoTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::UseAccessToken(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetUserExtensionRepoTarget::UseAccessToken: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseAccessTokenForAssetLibraries(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserExtensionRepoTarget::UseAccessTokenForAssetLibraries: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -119,7 +143,9 @@ impl BpyPropCollectionTarget for SetUserExtensionRepoTarget {
             Self::UseCache(_) => "use_cache".into(),
             Self::Enabled(_) => "enabled".into(),
             Self::UseSyncOnStartup(_) => "use_sync_on_startup".into(),
+            Self::ShowExpanded(_) => "show_expanded".into(),
             Self::UseAccessToken(_) => "use_access_token".into(),
+            Self::UseAccessTokenForAssetLibraries(_) => "use_access_token_for_asset_libraries".into(),
             Self::UseCustomDirectory(_) => "use_custom_directory".into(),
             Self::UseRemoteUrl(_) => "use_remote_url".into(),
         }
@@ -129,7 +155,9 @@ impl BpyPropCollectionTarget for SetUserExtensionRepoTarget {
             Self::UseCache(v) => TargetValues::Bool(v.as_slice()),
             Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
             Self::UseSyncOnStartup(v) => TargetValues::Bool(v.as_slice()),
+            Self::ShowExpanded(v) => TargetValues::Bool(v.as_slice()),
             Self::UseAccessToken(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAccessTokenForAssetLibraries(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomDirectory(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRemoteUrl(v) => TargetValues::Bool(v.as_slice()),
         }
@@ -139,7 +167,9 @@ impl BpyPropCollectionTarget for SetUserExtensionRepoTarget {
             Self::UseCache(_) => TargetValuesMut::Staged,
             Self::Enabled(_) => TargetValuesMut::Staged,
             Self::UseSyncOnStartup(_) => TargetValuesMut::Staged,
+            Self::ShowExpanded(_) => TargetValuesMut::Staged,
             Self::UseAccessToken(_) => TargetValuesMut::Staged,
+            Self::UseAccessTokenForAssetLibraries(_) => TargetValuesMut::Staged,
             Self::UseCustomDirectory(_) => TargetValuesMut::Staged,
             Self::UseRemoteUrl(_) => TargetValuesMut::Staged,
         }
@@ -167,9 +197,23 @@ impl BpyPropCollectionTarget for SetUserExtensionRepoTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::ShowExpanded(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserExtensionRepoTarget::ShowExpanded: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::UseAccessToken(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetUserExtensionRepoTarget::UseAccessToken: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseAccessTokenForAssetLibraries(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserExtensionRepoTarget::UseAccessTokenForAssetLibraries: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -283,6 +327,15 @@ impl<'py> UserExtensionRepo<'py> {
     pub fn set_use_sync_on_startup(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_sync_on_startup"), v)
     }
+    /// Show the asset libraries of this repository in the preferences.
+    pub fn get_show_expanded(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_expanded"))?;
+        x.extract()
+    }
+    /// Show the asset libraries of this repository in the preferences.
+    pub fn set_show_expanded(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_expanded"), v)
+    }
     /// Repository requires an access token.
     pub fn get_use_access_token(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_access_token"))?;
@@ -291,6 +344,15 @@ impl<'py> UserExtensionRepo<'py> {
     /// Repository requires an access token.
     pub fn set_use_access_token(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_access_token"), v)
+    }
+    /// Asset libraries installed from this repository use its access token (cached from the repository listing when syncing).
+    pub fn get_use_access_token_for_asset_libraries(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_access_token_for_asset_libraries"))?;
+        x.extract()
+    }
+    /// Asset libraries installed from this repository use its access token (cached from the repository listing when syncing).
+    pub fn set_use_access_token_for_asset_libraries(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_access_token_for_asset_libraries"), v)
     }
     /// Manually set the path for extensions to be stored. When disabled a user's extensions directory is created..
     pub fn get_use_custom_directory(&self) -> PyResult<bool> {

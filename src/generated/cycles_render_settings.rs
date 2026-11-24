@@ -38,12 +38,12 @@ impl<'py> CyclesRenderSettings<'py> {
     pub fn set_shading_system(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "shading_system"), v)
     }
-    /// Pause all viewport preview renders.
+    /// Deprecated, this has no effect anymore. Use RegionView3D.pause_render instead.
     pub fn get_preview_pause(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "preview_pause"))?;
         x.extract()
     }
-    /// Pause all viewport preview renders.
+    /// Deprecated, this has no effect anymore. Use RegionView3D.pause_render instead.
     pub fn set_preview_pause(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "preview_pause"), v)
     }
@@ -163,6 +163,15 @@ impl<'py> CyclesRenderSettings<'py> {
     /// Perform denoising on GPU devices configured in the system tab in the user preferences. This is significantly faster than on CPU, but requires additional GPU memory. When large scenes need more GPU memory, this option can be disabled.
     pub fn set_preview_denoising_use_gpu(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "preview_denoising_use_gpu"), v)
+    }
+    /// Overall upscale factor and denoising quality when using DLSS.
+    pub fn get_preview_denoising_upscale_quality(&self) -> PyResult<CyclesRenderSettingsPreviewDenoisingUpscaleQuality> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "preview_denoising_upscale_quality"))?;
+        x.extract()
+    }
+    /// Overall upscale factor and denoising quality when using DLSS.
+    pub fn set_preview_denoising_upscale_quality(&self, v: CyclesRenderSettingsPreviewDenoisingUpscaleQuality) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "preview_denoising_upscale_quality"), v)
     }
     /// Number of samples to render for each pixel.
     pub fn get_samples(&self) -> PyResult<i32> {
@@ -992,5 +1001,14 @@ impl<'py> CyclesRenderSettings<'py> {
     /// Preserve unused texture cache data, up to this amount of memory.
     pub fn set_debug_texture_cache_preserve_unused(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "debug_texture_cache_preserve_unused"), v)
+    }
+    /// Unique name used in the code and scripting.
+    pub fn get_name(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
+        x.extract()
+    }
+    /// Unique name used in the code and scripting.
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
 }

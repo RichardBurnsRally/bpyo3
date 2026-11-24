@@ -866,6 +866,15 @@ impl<'py> RenderSettings<'py> {
     pub fn set_compositor_device(&self, v: RenderSettingsCompositorDevice) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "compositor_device"), v)
     }
+    /// Cache the result of the interactive compositor across frames.
+    pub fn get_use_compositor_frames_cache(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_compositor_frames_cache"))?;
+        x.extract()
+    }
+    /// Cache the result of the interactive compositor across frames.
+    pub fn set_use_compositor_frames_cache(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_compositor_frames_cache"), v)
+    }
     /// The precision of compositor intermediate result.
     pub fn get_compositor_precision(&self) -> PyResult<RenderSettingsCompositorPrecision> {
         let x = self.bound().getattr(intern!(self.bound().py(), "compositor_precision"))?;

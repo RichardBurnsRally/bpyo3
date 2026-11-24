@@ -33,6 +33,14 @@ impl<'py> NodeTreeInterface<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "items_tree"))?;
         x.extract()
     }
+    /// Root panel containing all items not directly parented to another panel.
+    pub fn get_root_panel(&self) -> PyResult<NodeTreeInterfacePanel<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "root_panel"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.root_panel: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
     /// Index of the active item.
     pub fn get_active_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "active_index"))?;

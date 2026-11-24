@@ -24,12 +24,12 @@ impl<'py> IsNodeInternal<'py> for GeometryNodeMergeLayers<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeMergeLayers<'py> {}
 impl<'py> GeometryNodeMergeLayers<'py> {
     /// Determines how to choose which layers are merged.
-    pub fn get_mode(&self) -> PyResult<GeometryNodeMergeLayersMode> {
+    pub fn get_mode(&self) -> PyResult<NodeGreasePencilMergeModeItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
     /// Determines how to choose which layers are merged.
-    pub fn set_mode(&self, v: GeometryNodeMergeLayersMode) -> PyResult<()> {
+    pub fn set_mode(&self, v: NodeGreasePencilMergeModeItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
 }
@@ -58,6 +58,18 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeMergeLayersInputNodeSocketBool 
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeMergeLayersInputNodeSocketMenu {
+    Mode,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeMergeLayersInputNodeSocketMenu {
+    type SocketType = NodeSocketMenu<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Mode => 2,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeMergeLayersInputNodeSocketInt {
     GroupID,
 }
@@ -65,7 +77,7 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeMergeLayersInputNodeSocketInt {
     type SocketType = NodeSocketInt<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::GroupID => 2,
+            Self::GroupID => 3,
         }
     }
 }
@@ -83,5 +95,6 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeMergeLayersOutputNodeSocketGeom
 }
 impl<'py> HasInputSocket<'py, GeometryNodeMergeLayersInputNodeSocketGeometry> for GeometryNodeMergeLayers<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeMergeLayersInputNodeSocketBool> for GeometryNodeMergeLayers<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeMergeLayersInputNodeSocketMenu> for GeometryNodeMergeLayers<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeMergeLayersInputNodeSocketInt> for GeometryNodeMergeLayers<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeMergeLayersOutputNodeSocketGeometry> for GeometryNodeMergeLayers<'py> {}

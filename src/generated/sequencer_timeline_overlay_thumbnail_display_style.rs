@@ -17,8 +17,8 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum SequencerTimelineOverlayThumbnailDisplayStyle {
-    /// Do not show strip thumbnails.
-    NoThumbnails,
+    /// Show single thumbnail in the middle of each strip.
+    Middle,
     /// Show thumbnails only at the beginning and end of the strip.
     StripEnds,
     /// Display thumbnails as a filmstrip.
@@ -28,7 +28,7 @@ impl SequencerTimelineOverlayThumbnailDisplayStyle {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::NoThumbnails => "NO_THUMBNAILS",
+            Self::Middle => "MIDDLE",
             Self::StripEnds => "STRIP_ENDS",
             Self::Continuous => "CONTINUOUS",
         }
@@ -43,7 +43,7 @@ impl std::str::FromStr for SequencerTimelineOverlayThumbnailDisplayStyle {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "NO_THUMBNAILS" => Ok(Self::NoThumbnails),
+            "MIDDLE" => Ok(Self::Middle),
             "STRIP_ENDS" => Ok(Self::StripEnds),
             "CONTINUOUS" => Ok(Self::Continuous),
             _ => Err(PyValueError::new_err(format!("invalid SequencerTimelineOverlayThumbnailDisplayStyle: '{s}'"))),

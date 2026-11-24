@@ -65,14 +65,14 @@ impl<'py> PreferencesExperimental<'py> {
     pub fn set_use_eevee_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_eevee_debug"), v)
     }
-    /// Use texture painting in Sculpt Mode.
-    pub fn get_use_sculpt_texture_paint(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_sculpt_texture_paint"))?;
+    /// Use experimental 3D texture painting.
+    pub fn get_use_3d_texture_paint(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_3d_texture_paint"))?;
         x.extract()
     }
-    /// Use texture painting in Sculpt Mode.
-    pub fn set_use_sculpt_texture_paint(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_sculpt_texture_paint"), v)
+    /// Use experimental 3D texture painting.
+    pub fn set_use_3d_texture_paint(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_3d_texture_paint"), v)
     }
     /// Enable Asset Browser editor and operators to manage regular data-blocks as assets, not just poses.
     pub fn get_use_extended_asset_browser(&self) -> PyResult<bool> {
@@ -151,15 +151,6 @@ impl<'py> PreferencesExperimental<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_remote_asset_libraries"))?;
         x.extract()
     }
-    /// Enables a file importer to be configured on a Collection.
-    pub fn get_use_collection_importer(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_collection_importer"))?;
-        x.extract()
-    }
-    /// Enables a file importer to be configured on a Collection.
-    pub fn set_use_collection_importer(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_collection_importer"), v)
-    }
     /// Extra debugging information & developer support utilities for extensions.
     pub fn get_use_extensions_debug(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_extensions_debug"))?;
@@ -186,5 +177,14 @@ impl<'py> PreferencesExperimental<'py> {
     /// Enable paint & sculpt debugging options for developers.
     pub fn set_use_paint_debug(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_paint_debug"), v)
+    }
+    /// Enable video decoding debugging options for developers.
+    pub fn get_use_video_decoding_debug(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_video_decoding_debug"))?;
+        x.extract()
+    }
+    /// Enable video decoding debugging options for developers.
+    pub fn set_use_video_decoding_debug(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_video_decoding_debug"), v)
     }
 }

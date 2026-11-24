@@ -44,6 +44,18 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGreasePencilDepthInputNodeSo
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeSetGreasePencilDepthInputNodeSocketMenu {
+    DepthOrder,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGreasePencilDepthInputNodeSocketMenu {
+    type SocketType = NodeSocketMenu<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::DepthOrder => 1,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetGreasePencilDepthOutputNodeSocketGeometry {
     GreasePencil,
 }
@@ -56,4 +68,5 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGreasePencilDepthOutputNodeS
     }
 }
 impl<'py> HasInputSocket<'py, GeometryNodeSetGreasePencilDepthInputNodeSocketGeometry> for GeometryNodeSetGreasePencilDepth<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeSetGreasePencilDepthInputNodeSocketMenu> for GeometryNodeSetGreasePencilDepth<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeSetGreasePencilDepthOutputNodeSocketGeometry> for GeometryNodeSetGreasePencilDepth<'py> {}

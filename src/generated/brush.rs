@@ -121,7 +121,7 @@ pub enum GetBrushTarget {
     UsePressureSize(Vec<bool>),
     UsePressureJitter(Vec<bool>),
     UsePressureSpacing(Vec<bool>),
-    UseInverseSmoothPressure(Vec<bool>),
+    UseSmoothPressure(Vec<bool>),
     UsePlaneTrim(Vec<bool>),
     UseFrontface(Vec<bool>),
     UseFrontfaceFalloff(Vec<bool>),
@@ -152,6 +152,11 @@ pub enum GetBrushTarget {
     CursorOverlayAlpha(Vec<i32>),
     CursorColorAdd(Vec<[f32; 4]>),
     CursorColorSubtract(Vec<[f32; 4]>),
+    UseUnifiedSize(Vec<bool>),
+    UseUnifiedStrength(Vec<bool>),
+    UseUnifiedWeight(Vec<bool>),
+    UseUnifiedColor(Vec<bool>),
+    UseUnifiedInputSamples(Vec<bool>),
 }
 pub enum SetBrushTarget {
     MinimumDistance(Vec<f32>),
@@ -258,7 +263,7 @@ pub enum SetBrushTarget {
     UsePressureSize(Vec<bool>),
     UsePressureJitter(Vec<bool>),
     UsePressureSpacing(Vec<bool>),
-    UseInverseSmoothPressure(Vec<bool>),
+    UseSmoothPressure(Vec<bool>),
     UsePlaneTrim(Vec<bool>),
     UseFrontface(Vec<bool>),
     UseFrontfaceFalloff(Vec<bool>),
@@ -289,6 +294,11 @@ pub enum SetBrushTarget {
     CursorOverlayAlpha(Vec<i32>),
     CursorColorAdd(Vec<[f32; 4]>),
     CursorColorSubtract(Vec<[f32; 4]>),
+    UseUnifiedSize(Vec<bool>),
+    UseUnifiedStrength(Vec<bool>),
+    UseUnifiedWeight(Vec<bool>),
+    UseUnifiedColor(Vec<bool>),
+    UseUnifiedInputSamples(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for Brush<'py> {
     type GetTarget = GetBrushTarget;
@@ -402,7 +412,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UsePressureSize(_) => "use_pressure_size".into(),
             Self::UsePressureJitter(_) => "use_pressure_jitter".into(),
             Self::UsePressureSpacing(_) => "use_pressure_spacing".into(),
-            Self::UseInverseSmoothPressure(_) => "use_inverse_smooth_pressure".into(),
+            Self::UseSmoothPressure(_) => "use_smooth_pressure".into(),
             Self::UsePlaneTrim(_) => "use_plane_trim".into(),
             Self::UseFrontface(_) => "use_frontface".into(),
             Self::UseFrontfaceFalloff(_) => "use_frontface_falloff".into(),
@@ -433,6 +443,11 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::CursorOverlayAlpha(_) => "cursor_overlay_alpha".into(),
             Self::CursorColorAdd(_) => "cursor_color_add".into(),
             Self::CursorColorSubtract(_) => "cursor_color_subtract".into(),
+            Self::UseUnifiedSize(_) => "use_unified_size".into(),
+            Self::UseUnifiedStrength(_) => "use_unified_strength".into(),
+            Self::UseUnifiedWeight(_) => "use_unified_weight".into(),
+            Self::UseUnifiedColor(_) => "use_unified_color".into(),
+            Self::UseUnifiedInputSamples(_) => "use_unified_input_samples".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
@@ -542,7 +557,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UsePressureSize(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePressureJitter(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePressureSpacing(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseInverseSmoothPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmoothPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePlaneTrim(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFrontface(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFrontfaceFalloff(v) => TargetValues::Bool(v.as_slice()),
@@ -573,6 +588,11 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::CursorOverlayAlpha(v) => TargetValues::I32(v.as_slice()),
             Self::CursorColorAdd(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::CursorColorSubtract(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseUnifiedSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnifiedStrength(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnifiedWeight(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnifiedColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnifiedInputSamples(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
@@ -682,7 +702,7 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::UsePressureSize(_) => TargetValuesMut::Staged,
             Self::UsePressureJitter(_) => TargetValuesMut::Staged,
             Self::UsePressureSpacing(_) => TargetValuesMut::Staged,
-            Self::UseInverseSmoothPressure(_) => TargetValuesMut::Staged,
+            Self::UseSmoothPressure(_) => TargetValuesMut::Staged,
             Self::UsePlaneTrim(_) => TargetValuesMut::Staged,
             Self::UseFrontface(_) => TargetValuesMut::Staged,
             Self::UseFrontfaceFalloff(_) => TargetValuesMut::Staged,
@@ -713,6 +733,11 @@ impl BpyPropCollectionTarget for GetBrushTarget {
             Self::CursorOverlayAlpha(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::CursorColorAdd(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::CursorColorSubtract(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseUnifiedSize(_) => TargetValuesMut::Staged,
+            Self::UseUnifiedStrength(_) => TargetValuesMut::Staged,
+            Self::UseUnifiedWeight(_) => TargetValuesMut::Staged,
+            Self::UseUnifiedColor(_) => TargetValuesMut::Staged,
+            Self::UseUnifiedInputSamples(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -1452,9 +1477,9 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 *v = raw;
                 Ok(())
             },
-            Self::UseInverseSmoothPressure(v) => {
+            Self::UseSmoothPressure(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("GetBrushTarget::UseInverseSmoothPressure: wrong value kind"));
+                    return Err(PyValueError::new_err("GetBrushTarget::UseSmoothPressure: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -1669,6 +1694,41 @@ impl BpyPropCollectionTarget for GetBrushTarget {
                 *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
+            Self::UseUnifiedSize(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseUnifiedSize: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseUnifiedStrength(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseUnifiedStrength: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseUnifiedWeight(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseUnifiedWeight: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseUnifiedColor(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseUnifiedColor: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseUnifiedInputSamples(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetBrushTarget::UseUnifiedInputSamples: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
         }
     }
 }
@@ -1779,7 +1839,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UsePressureSize(_) => "use_pressure_size".into(),
             Self::UsePressureJitter(_) => "use_pressure_jitter".into(),
             Self::UsePressureSpacing(_) => "use_pressure_spacing".into(),
-            Self::UseInverseSmoothPressure(_) => "use_inverse_smooth_pressure".into(),
+            Self::UseSmoothPressure(_) => "use_smooth_pressure".into(),
             Self::UsePlaneTrim(_) => "use_plane_trim".into(),
             Self::UseFrontface(_) => "use_frontface".into(),
             Self::UseFrontfaceFalloff(_) => "use_frontface_falloff".into(),
@@ -1810,6 +1870,11 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::CursorOverlayAlpha(_) => "cursor_overlay_alpha".into(),
             Self::CursorColorAdd(_) => "cursor_color_add".into(),
             Self::CursorColorSubtract(_) => "cursor_color_subtract".into(),
+            Self::UseUnifiedSize(_) => "use_unified_size".into(),
+            Self::UseUnifiedStrength(_) => "use_unified_strength".into(),
+            Self::UseUnifiedWeight(_) => "use_unified_weight".into(),
+            Self::UseUnifiedColor(_) => "use_unified_color".into(),
+            Self::UseUnifiedInputSamples(_) => "use_unified_input_samples".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
@@ -1918,7 +1983,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UsePressureSize(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePressureJitter(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePressureSpacing(v) => TargetValues::Bool(v.as_slice()),
-            Self::UseInverseSmoothPressure(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseSmoothPressure(v) => TargetValues::Bool(v.as_slice()),
             Self::UsePlaneTrim(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFrontface(v) => TargetValues::Bool(v.as_slice()),
             Self::UseFrontfaceFalloff(v) => TargetValues::Bool(v.as_slice()),
@@ -1949,6 +2014,11 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::CursorOverlayAlpha(v) => TargetValues::I32(v.as_slice()),
             Self::CursorColorAdd(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::CursorColorSubtract(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::UseUnifiedSize(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnifiedStrength(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnifiedWeight(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnifiedColor(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseUnifiedInputSamples(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
@@ -2057,7 +2127,7 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::UsePressureSize(_) => TargetValuesMut::Staged,
             Self::UsePressureJitter(_) => TargetValuesMut::Staged,
             Self::UsePressureSpacing(_) => TargetValuesMut::Staged,
-            Self::UseInverseSmoothPressure(_) => TargetValuesMut::Staged,
+            Self::UseSmoothPressure(_) => TargetValuesMut::Staged,
             Self::UsePlaneTrim(_) => TargetValuesMut::Staged,
             Self::UseFrontface(_) => TargetValuesMut::Staged,
             Self::UseFrontfaceFalloff(_) => TargetValuesMut::Staged,
@@ -2088,6 +2158,11 @@ impl BpyPropCollectionTarget for SetBrushTarget {
             Self::CursorOverlayAlpha(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::CursorColorAdd(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::CursorColorSubtract(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::UseUnifiedSize(_) => TargetValuesMut::Staged,
+            Self::UseUnifiedStrength(_) => TargetValuesMut::Staged,
+            Self::UseUnifiedWeight(_) => TargetValuesMut::Staged,
+            Self::UseUnifiedColor(_) => TargetValuesMut::Staged,
+            Self::UseUnifiedInputSamples(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -2820,9 +2895,9 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                 *v = raw;
                 Ok(())
             },
-            Self::UseInverseSmoothPressure(v) => {
+            Self::UseSmoothPressure(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
-                    return Err(PyValueError::new_err("SetBrushTarget::UseInverseSmoothPressure: wrong value kind"));
+                    return Err(PyValueError::new_err("SetBrushTarget::UseSmoothPressure: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -3035,6 +3110,41 @@ impl BpyPropCollectionTarget for SetBrushTarget {
                     return Err(PyValueError::new_err("SetBrushTarget::CursorColorSubtract: wrong value kind"));
                 };
                 *v = raw.chunks_exact(4).map(|c| c.try_into().unwrap()).collect();
+                Ok(())
+            },
+            Self::UseUnifiedSize(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseUnifiedSize: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseUnifiedStrength(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseUnifiedStrength: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseUnifiedWeight(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseUnifiedWeight: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseUnifiedColor(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseUnifiedColor: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::UseUnifiedInputSamples(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetBrushTarget::UseUnifiedInputSamples: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -3519,6 +3629,30 @@ impl<'py> Brush<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "curve_jitter"))?;
         if x.is_none() {
             return Err(PyValueError::new_err(format!("{}.curve_jitter: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
+    /// Curve used to map pressure to brush hardness.
+    pub fn get_curve_hardness(&self) -> PyResult<CurveMapping<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_hardness"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_hardness: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
+    /// Curve used to map pressure to brush auto-smooth.
+    pub fn get_curve_auto_smooth(&self) -> PyResult<CurveMapping<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_auto_smooth"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_auto_smooth: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
+    /// Curve used to map pressure to brush spacing.
+    pub fn get_curve_spacing(&self) -> PyResult<CurveMapping<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "curve_spacing"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.curve_spacing: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
     }
@@ -4317,14 +4451,14 @@ impl<'py> Brush<'py> {
     pub fn set_use_pressure_masking(&self, v: BrushUsePressureMasking) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_pressure_masking"), v)
     }
-    /// Lighter pressure causes more smoothing to be applied.
-    pub fn get_use_inverse_smooth_pressure(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_inverse_smooth_pressure"))?;
+    /// Use pressure to modulate auto-smoothing..
+    pub fn get_use_smooth_pressure(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_smooth_pressure"))?;
         x.extract()
     }
-    /// Lighter pressure causes more smoothing to be applied.
-    pub fn set_use_inverse_smooth_pressure(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_inverse_smooth_pressure"), v)
+    /// Use pressure to modulate auto-smoothing..
+    pub fn set_use_smooth_pressure(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_smooth_pressure"), v)
     }
     /// Limit the distance from the offset plane that a vertex can be affected.
     pub fn get_use_plane_trim(&self) -> PyResult<bool> {
@@ -4736,5 +4870,50 @@ impl<'py> Brush<'py> {
             return Err(PyValueError::new_err(format!("{}.mesh_automasking_settings: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
+    }
+    /// Use shared size for this brush.
+    pub fn get_use_unified_size(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_size"))?;
+        x.extract()
+    }
+    /// Use shared size for this brush.
+    pub fn set_use_unified_size(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_size"), v)
+    }
+    /// Use shared strength for this brush.
+    pub fn get_use_unified_strength(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_strength"))?;
+        x.extract()
+    }
+    /// Use shared strength for this brush.
+    pub fn set_use_unified_strength(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_strength"), v)
+    }
+    /// Use shared weight for this brush.
+    pub fn get_use_unified_weight(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_weight"))?;
+        x.extract()
+    }
+    /// Use shared weight for this brush.
+    pub fn set_use_unified_weight(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_weight"), v)
+    }
+    /// Use shared color for this brush.
+    pub fn get_use_unified_color(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_color"))?;
+        x.extract()
+    }
+    /// Use shared color for this brush.
+    pub fn set_use_unified_color(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_color"), v)
+    }
+    /// Use shared input samples for this brush.
+    pub fn get_use_unified_input_samples(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_unified_input_samples"))?;
+        x.extract()
+    }
+    /// Use shared input samples for this brush.
+    pub fn set_use_unified_input_samples(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_unified_input_samples"), v)
     }
 }

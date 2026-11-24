@@ -40,6 +40,15 @@ impl<'py> CompositorNodeTree<'py> {
     pub fn set_is_strip_modifier(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "is_strip_modifier"), v)
     }
+    /// The node group can be used as a scene compositor effect.
+    pub fn get_allow_usage_in_scene_compositor_effect(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "allow_usage_in_scene_compositor_effect"))?;
+        x.extract()
+    }
+    /// The node group can be used as a scene compositor effect.
+    pub fn set_allow_usage_in_scene_compositor_effect(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "allow_usage_in_scene_compositor_effect"), v)
+    }
     pub fn get_nodes(&self) -> PyResult<CompositorNodes<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "nodes"))?;
         if x.is_none() {

@@ -207,12 +207,12 @@ impl<'py> SpaceSequenceEditor<'py> {
     pub fn set_overlay_frame_type(&self, v: SpaceSequenceEditorOverlayFrameType) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "overlay_frame_type"), v)
     }
-    /// Show a preview of the start or end frame of a strip while transforming its respective handle.
+    /// While editing in the timeline, show the affected frame instead of the current frame, such as in the blade tool, or when tweaking handles.
     pub fn get_show_transform_preview(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_transform_preview"))?;
         x.extract()
     }
-    /// Show a preview of the start or end frame of a strip while transforming its respective handle.
+    /// While editing in the timeline, show the affected frame instead of the current frame, such as in the blade tool, or when tweaking handles.
     pub fn set_show_transform_preview(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_transform_preview"), v)
     }

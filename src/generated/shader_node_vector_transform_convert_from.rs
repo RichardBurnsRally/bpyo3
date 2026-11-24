@@ -20,6 +20,7 @@ pub enum ShaderNodeVectorTransformConvertFrom {
     World,
     Object,
     Camera,
+    Light,
 }
 impl ShaderNodeVectorTransformConvertFrom {
     /// The python identifier for this enum value.
@@ -28,6 +29,7 @@ impl ShaderNodeVectorTransformConvertFrom {
             Self::World => "WORLD",
             Self::Object => "OBJECT",
             Self::Camera => "CAMERA",
+            Self::Light => "LIGHT",
         }
     }
 }
@@ -43,6 +45,7 @@ impl std::str::FromStr for ShaderNodeVectorTransformConvertFrom {
             "WORLD" => Ok(Self::World),
             "OBJECT" => Ok(Self::Object),
             "CAMERA" => Ok(Self::Camera),
+            "LIGHT" => Ok(Self::Light),
             _ => Err(PyValueError::new_err(format!("invalid ShaderNodeVectorTransformConvertFrom: '{s}'"))),
         }
     }

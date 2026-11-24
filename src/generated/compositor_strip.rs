@@ -68,4 +68,11 @@ impl<'py> CompositorStrip<'py> {
     {
         self.bound().setattr(intern!(self.bound().py(), "node_group"), v.map(|x| x.bound()))
     }
+    pub fn get_properties(&self) -> PyResult<SequencerCompositorEffectProperties<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "properties"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.properties: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
 }

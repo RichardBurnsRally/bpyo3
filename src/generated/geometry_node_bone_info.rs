@@ -78,12 +78,18 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeBoneInfoOutputNodeSocketMatrix 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeBoneInfoOutputNodeSocketFloat {
     RestLength,
+    EnvelopeDistance,
+    RadiusHead,
+    RadiusTail,
 }
 impl<'py> IndexedNodeSocket<'py> for GeometryNodeBoneInfoOutputNodeSocketFloat {
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::RestLength => 4,
+            Self::EnvelopeDistance => 6,
+            Self::RadiusHead => 7,
+            Self::RadiusTail => 8,
         }
     }
 }

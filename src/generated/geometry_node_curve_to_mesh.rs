@@ -53,12 +53,26 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeCurveToMeshInputNodeSocketFloat
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeCurveToMeshInputNodeSocketBool {
     FillCaps,
+    MiterScale,
 }
 impl<'py> IndexedNodeSocket<'py> for GeometryNodeCurveToMeshInputNodeSocketBool {
     type SocketType = NodeSocketBool<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::FillCaps => 3,
+            Self::MiterScale => 4,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeCurveToMeshInputNodeSocketFloatAngle {
+    MiterScaleLimit,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeCurveToMeshInputNodeSocketFloatAngle {
+    type SocketType = NodeSocketFloatAngle<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::MiterScaleLimit => 5,
         }
     }
 }
@@ -77,4 +91,5 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeCurveToMeshOutputNodeSocketGeom
 impl<'py> HasInputSocket<'py, GeometryNodeCurveToMeshInputNodeSocketGeometry> for GeometryNodeCurveToMesh<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeCurveToMeshInputNodeSocketFloat> for GeometryNodeCurveToMesh<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeCurveToMeshInputNodeSocketBool> for GeometryNodeCurveToMesh<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeCurveToMeshInputNodeSocketFloatAngle> for GeometryNodeCurveToMesh<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeCurveToMeshOutputNodeSocketGeometry> for GeometryNodeCurveToMesh<'py> {}

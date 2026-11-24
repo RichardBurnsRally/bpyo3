@@ -49,6 +49,7 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeRealizeInstancesInputNodeSocket
 pub enum GeometryNodeRealizeInstancesInputNodeSocketBool {
     Selection,
     RealizeAll,
+    PreserveNormals,
 }
 impl<'py> IndexedNodeSocket<'py> for GeometryNodeRealizeInstancesInputNodeSocketBool {
     type SocketType = NodeSocketBool<'py>;
@@ -56,6 +57,7 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeRealizeInstancesInputNodeSocket
         match self {
             Self::Selection => 1,
             Self::RealizeAll => 2,
+            Self::PreserveNormals => 4,
         }
     }
 }

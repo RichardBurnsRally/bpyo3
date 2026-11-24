@@ -418,12 +418,12 @@ impl<'py> GreasePencilLayer<'py> {
     pub fn set_use_lights(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_lights"), v)
     }
-    /// Index number for the "Layer Index" pass.
+    /// Identifier that can be used with some modifiers to restrict their influence to only certain layers.
     pub fn get_pass_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "pass_index"))?;
         x.extract()
     }
-    /// Index number for the "Layer Index" pass.
+    /// Identifier that can be used with some modifiers to restrict their influence to only certain layers.
     pub fn set_pass_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "pass_index"), v)
     }

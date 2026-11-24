@@ -17,19 +17,17 @@ use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
 pub enum AttributeDomainItems {
-    /// Attribute on point.
+    /// Vertex or point.
     Point,
-    /// Attribute on mesh edge.
+    /// Mesh edge.
     Edge,
-    /// Attribute on mesh faces.
+    /// Mesh face.
     Face,
-    /// Attribute on mesh face corner.
+    /// Mesh face corner.
     Corner,
-    /// Attribute on spline.
     Curve,
-    /// Attribute on instance.
     Instance,
-    /// Attribute on Grease Pencil layer.
+    /// Grease Pencil layer.
     Layer,
 }
 impl AttributeDomainItems {

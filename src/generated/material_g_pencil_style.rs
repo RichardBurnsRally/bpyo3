@@ -44,6 +44,13 @@ impl<'py> MaterialGPencilStyle<'py> {
     pub fn set_mix_color(&self, v: [f32; 4]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "mix_color"), v)
     }
+    pub fn get_gradient(&self) -> PyResult<ColorRamp<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "gradient"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.gradient: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
     /// Mix Factor.
     pub fn get_mix_factor(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "mix_factor"))?;
@@ -314,12 +321,12 @@ impl<'py> MaterialGPencilStyle<'py> {
     pub fn set_random_noise_scale(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "random_noise_scale"), v)
     }
-    /// Index number for the "Color Index" pass.
+    /// Identifier that can be used with some modifiers to restrict their influence to only certain materials.
     pub fn get_pass_index(&self) -> PyResult<i32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "pass_index"))?;
         x.extract()
     }
-    /// Index number for the "Color Index" pass.
+    /// Identifier that can be used with some modifiers to restrict their influence to only certain materials.
     pub fn set_pass_index(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "pass_index"), v)
     }

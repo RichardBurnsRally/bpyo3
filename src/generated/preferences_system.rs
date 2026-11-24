@@ -47,14 +47,14 @@ impl<'py> PreferencesSystem<'py> {
     pub fn set_memory_cache_limit(&self, v: i32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "memory_cache_limit"), v)
     }
-    /// Approximate maximum size of the call stack used by Geometry Nodes. For example, this corresponds to the number of allowed nested node groups. Setting this too high can result in crashes caused by running out of stack memory..
-    pub fn get_geometry_nodes_stack_limit(&self) -> PyResult<i32> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "geometry_nodes_stack_limit"))?;
+    /// Approximate maximum size of the call stack used by node group evaluation. For example, this corresponds to the number of allowed nested node groups. Setting this too high can result in crashes caused by running out of stack memory..
+    pub fn get_nodes_stack_limit(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "nodes_stack_limit"))?;
         x.extract()
     }
-    /// Approximate maximum size of the call stack used by Geometry Nodes. For example, this corresponds to the number of allowed nested node groups. Setting this too high can result in crashes caused by running out of stack memory..
-    pub fn set_geometry_nodes_stack_limit(&self, v: i32) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "geometry_nodes_stack_limit"), v)
+    /// Approximate maximum size of the call stack used by node group evaluation. For example, this corresponds to the number of allowed nested node groups. Setting this too high can result in crashes caused by running out of stack memory..
+    pub fn set_nodes_stack_limit(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "nodes_stack_limit"), v)
     }
     /// When and how proxies are created.
     pub fn get_sequencer_proxy_setup(&self) -> PyResult<PreferencesSystemSequencerProxySetup> {
@@ -64,6 +64,24 @@ impl<'py> PreferencesSystem<'py> {
     /// When and how proxies are created.
     pub fn set_sequencer_proxy_setup(&self, v: PreferencesSystemSequencerProxySetup) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "sequencer_proxy_setup"), v)
+    }
+    /// Use the GPU to decode videos when supported. Videos that are already open are not affected.
+    pub fn get_use_hardware_video_decoding(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_hardware_video_decoding"))?;
+        x.extract()
+    }
+    /// Use the GPU to decode videos when supported. Videos that are already open are not affected.
+    pub fn set_use_hardware_video_decoding(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_hardware_video_decoding"), v)
+    }
+    /// Force a specific hardware device to decode videos with. Videos that are already open are not affected.
+    pub fn get_video_decoding_device(&self) -> PyResult<PreferencesSystemVideoDecodingDevice> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "video_decoding_device"))?;
+        x.extract()
+    }
+    /// Force a specific hardware device to decode videos with. Videos that are already open are not affected.
+    pub fn set_video_decoding_device(&self, v: PreferencesSystemVideoDecodingDevice) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "video_decoding_device"), v)
     }
     /// Maximum number of lines to store for the console buffer.
     pub fn get_scrollback(&self) -> PyResult<i32> {
@@ -91,6 +109,15 @@ impl<'py> PreferencesSystem<'py> {
     /// Enable edit mode edge smoothing, reducing aliasing (requires restart).
     pub fn set_use_edit_mode_smooth_wire(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_edit_mode_smooth_wire"), v)
+    }
+    /// Enable raytraced shadows. Requires Vulkan and a GPU with hardware raytracing support.
+    pub fn get_use_rt_shadows(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_rt_shadows"))?;
+        x.extract()
+    }
+    /// Enable raytraced shadows. Requires Vulkan and a GPU with hardware raytracing support.
+    pub fn set_use_rt_shadows(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_rt_shadows"), v)
     }
     /// Display tool/property regions over the main region.
     pub fn get_use_region_overlap(&self) -> PyResult<bool> {

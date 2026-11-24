@@ -16,44 +16,56 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum GeometryNodeSetGreasePencilColorMode {
-    /// Set the color and opacity for the points of the stroke.
-    Stroke,
-    /// Set the color and opacity for the stroke fills.
-    Fill,
+pub enum BlendFileColorspaceOcioConfigSource {
+    /// The BLENDER_OCIO environment variable.
+    BlenderOcio,
+    /// The OCIO environment variable.
+    Ocio,
+    /// The active project's OpenColorIO configuration setting.
+    Project,
+    /// The OpenColorIO configuration bundled with Blender.
+    Blender,
+    /// The built-in fallback configuration, if loading other configurations failed.
+    Fallback,
 }
-impl GeometryNodeSetGreasePencilColorMode {
+impl BlendFileColorspaceOcioConfigSource {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::Stroke => "STROKE",
-            Self::Fill => "FILL",
+            Self::BlenderOcio => "BLENDER_OCIO",
+            Self::Ocio => "OCIO",
+            Self::Project => "PROJECT",
+            Self::Blender => "BLENDER",
+            Self::Fallback => "FALLBACK",
         }
     }
 }
-impl std::fmt::Display for GeometryNodeSetGreasePencilColorMode {
+impl std::fmt::Display for BlendFileColorspaceOcioConfigSource {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for GeometryNodeSetGreasePencilColorMode {
+impl std::str::FromStr for BlendFileColorspaceOcioConfigSource {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "STROKE" => Ok(Self::Stroke),
-            "FILL" => Ok(Self::Fill),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeSetGreasePencilColorMode: '{s}'"))),
+            "BLENDER_OCIO" => Ok(Self::BlenderOcio),
+            "OCIO" => Ok(Self::Ocio),
+            "PROJECT" => Ok(Self::Project),
+            "BLENDER" => Ok(Self::Blender),
+            "FALLBACK" => Ok(Self::Fallback),
+            _ => Err(PyValueError::new_err(format!("invalid BlendFileColorspaceOcioConfigSource: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeSetGreasePencilColorMode {
+impl<'a, 'py> FromPyObject<'a, 'py> for BlendFileColorspaceOcioConfigSource {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeSetGreasePencilColorMode {
+impl<'a, 'py> IntoPyObject<'py> for &'a BlendFileColorspaceOcioConfigSource {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -61,7 +73,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeSetGreasePencilColorMode {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for GeometryNodeSetGreasePencilColorMode {
+impl<'py> IntoPyObject<'py> for BlendFileColorspaceOcioConfigSource {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

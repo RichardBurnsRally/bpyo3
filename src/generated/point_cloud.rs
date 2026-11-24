@@ -76,6 +76,15 @@ impl<'py> PointCloud<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "color_attributes"))?;
         x.extract()
     }
+    /// Representation type of the pointcloud.
+    pub fn get_type(&self) -> PyResult<PointcloudTypeItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "type"))?;
+        x.extract()
+    }
+    /// Representation type of the pointcloud.
+    pub fn set_type(&self, v: PointcloudTypeItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "type"), v)
+    }
     /// Animation data for this data-block.
     pub fn get_animation_data(&self) -> PyResult<AnimData<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "animation_data"))?;

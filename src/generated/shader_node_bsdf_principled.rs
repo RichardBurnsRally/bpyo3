@@ -56,9 +56,9 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketColo
         match self {
             Self::BaseColor => 0,
             Self::SpecularTint => 15,
-            Self::CoatTint => 23,
-            Self::SheenTint => 27,
-            Self::EmissionColor => 28,
+            Self::CoatTint => 25,
+            Self::SheenTint => 29,
+            Self::EmissionColor => 30,
         }
     }
 }
@@ -75,6 +75,7 @@ pub enum ShaderNodeBsdfPrincipledInputNodeSocketFloatFactor {
     Anisotropic,
     AnisotropicRotation,
     TransmissionWeight,
+    TransmissionDispersionScale,
     CoatWeight,
     CoatRoughness,
     SheenWeight,
@@ -95,10 +96,11 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketFloa
             Self::Anisotropic => 16,
             Self::AnisotropicRotation => 17,
             Self::TransmissionWeight => 19,
-            Self::CoatWeight => 20,
-            Self::CoatRoughness => 21,
-            Self::SheenWeight => 25,
-            Self::SheenRoughness => 26,
+            Self::TransmissionDispersionScale => 20,
+            Self::CoatWeight => 22,
+            Self::CoatRoughness => 23,
+            Self::SheenWeight => 27,
+            Self::SheenRoughness => 28,
         }
     }
 }
@@ -106,6 +108,7 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketFloa
 pub enum ShaderNodeBsdfPrincipledInputNodeSocketFloat {
     IOR,
     Weight,
+    TransmissionDispersionAbbeNumber,
     CoatIOR,
     EmissionStrength,
     ThinFilmIOR,
@@ -116,9 +119,10 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketFloa
         match self {
             Self::IOR => 3,
             Self::Weight => 7,
-            Self::CoatIOR => 22,
-            Self::EmissionStrength => 29,
-            Self::ThinFilmIOR => 31,
+            Self::TransmissionDispersionAbbeNumber => 21,
+            Self::CoatIOR => 24,
+            Self::EmissionStrength => 31,
+            Self::ThinFilmIOR => 33,
         }
     }
 }
@@ -148,7 +152,7 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketVect
             Self::Normal => 6,
             Self::SubsurfaceRadius => 10,
             Self::Tangent => 18,
-            Self::CoatNormal => 24,
+            Self::CoatNormal => 26,
         }
     }
 }
@@ -172,7 +176,7 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfPrincipledInputNodeSocketFloa
     type SocketType = NodeSocketFloatWavelength<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::ThinFilmThickness => 30,
+            Self::ThinFilmThickness => 32,
         }
     }
 }

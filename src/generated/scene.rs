@@ -31,6 +31,7 @@ pub enum GetSceneTarget {
     FramePreviewEnd(Vec<i32>),
     ShowSubframe(Vec<bool>),
     ShowKeysFromSelectedOnly(Vec<bool>),
+    WrapTimelineNavigation(Vec<bool>),
     IsNlaTweakmode(Vec<bool>),
     UseCustomSimulationRange(Vec<bool>),
     SimulationFrameStart(Vec<i32>),
@@ -59,6 +60,7 @@ pub enum SetSceneTarget {
     FramePreviewEnd(Vec<i32>),
     ShowSubframe(Vec<bool>),
     ShowKeysFromSelectedOnly(Vec<bool>),
+    WrapTimelineNavigation(Vec<bool>),
     UseCustomSimulationRange(Vec<bool>),
     SimulationFrameStart(Vec<i32>),
     SimulationFrameEnd(Vec<i32>),
@@ -93,6 +95,7 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::FramePreviewEnd(_) => "frame_preview_end".into(),
             Self::ShowSubframe(_) => "show_subframe".into(),
             Self::ShowKeysFromSelectedOnly(_) => "show_keys_from_selected_only".into(),
+            Self::WrapTimelineNavigation(_) => "wrap_timeline_navigation".into(),
             Self::IsNlaTweakmode(_) => "is_nla_tweakmode".into(),
             Self::UseCustomSimulationRange(_) => "use_custom_simulation_range".into(),
             Self::SimulationFrameStart(_) => "simulation_frame_start".into(),
@@ -124,6 +127,7 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::FramePreviewEnd(v) => TargetValues::I32(v.as_slice()),
             Self::ShowSubframe(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowKeysFromSelectedOnly(v) => TargetValues::Bool(v.as_slice()),
+            Self::WrapTimelineNavigation(v) => TargetValues::Bool(v.as_slice()),
             Self::IsNlaTweakmode(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomSimulationRange(v) => TargetValues::Bool(v.as_slice()),
             Self::SimulationFrameStart(v) => TargetValues::I32(v.as_slice()),
@@ -155,6 +159,7 @@ impl BpyPropCollectionTarget for GetSceneTarget {
             Self::FramePreviewEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::ShowSubframe(_) => TargetValuesMut::Staged,
             Self::ShowKeysFromSelectedOnly(_) => TargetValuesMut::Staged,
+            Self::WrapTimelineNavigation(_) => TargetValuesMut::Staged,
             Self::IsNlaTweakmode(_) => TargetValuesMut::Staged,
             Self::UseCustomSimulationRange(_) => TargetValuesMut::Staged,
             Self::SimulationFrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
@@ -276,6 +281,13 @@ impl BpyPropCollectionTarget for GetSceneTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::WrapTimelineNavigation(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetSceneTarget::WrapTimelineNavigation: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::IsNlaTweakmode(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("GetSceneTarget::IsNlaTweakmode: wrong value kind"));
@@ -380,6 +392,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::FramePreviewEnd(_) => "frame_preview_end".into(),
             Self::ShowSubframe(_) => "show_subframe".into(),
             Self::ShowKeysFromSelectedOnly(_) => "show_keys_from_selected_only".into(),
+            Self::WrapTimelineNavigation(_) => "wrap_timeline_navigation".into(),
             Self::UseCustomSimulationRange(_) => "use_custom_simulation_range".into(),
             Self::SimulationFrameStart(_) => "simulation_frame_start".into(),
             Self::SimulationFrameEnd(_) => "simulation_frame_end".into(),
@@ -409,6 +422,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::FramePreviewEnd(v) => TargetValues::I32(v.as_slice()),
             Self::ShowSubframe(v) => TargetValues::Bool(v.as_slice()),
             Self::ShowKeysFromSelectedOnly(v) => TargetValues::Bool(v.as_slice()),
+            Self::WrapTimelineNavigation(v) => TargetValues::Bool(v.as_slice()),
             Self::UseCustomSimulationRange(v) => TargetValues::Bool(v.as_slice()),
             Self::SimulationFrameStart(v) => TargetValues::I32(v.as_slice()),
             Self::SimulationFrameEnd(v) => TargetValues::I32(v.as_slice()),
@@ -438,6 +452,7 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::FramePreviewEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::ShowSubframe(_) => TargetValuesMut::Staged,
             Self::ShowKeysFromSelectedOnly(_) => TargetValuesMut::Staged,
+            Self::WrapTimelineNavigation(_) => TargetValuesMut::Staged,
             Self::UseCustomSimulationRange(_) => TargetValuesMut::Staged,
             Self::SimulationFrameStart(v) => TargetValuesMut::I32(v.as_mut_slice()),
             Self::SimulationFrameEnd(v) => TargetValuesMut::I32(v.as_mut_slice()),
@@ -547,6 +562,13 @@ impl BpyPropCollectionTarget for SetSceneTarget {
             Self::ShowKeysFromSelectedOnly(v) => {
                 let OwnedTargetValues::Bool(raw) = values else {
                     return Err(PyValueError::new_err("SetSceneTarget::ShowKeysFromSelectedOnly: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::WrapTimelineNavigation(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetSceneTarget::WrapTimelineNavigation: wrong value kind"));
                 };
                 *v = raw;
                 Ok(())
@@ -805,6 +827,15 @@ impl<'py> Scene<'py> {
     pub fn set_show_keys_from_selected_only(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_keys_from_selected_only"), v)
     }
+    /// Wrap the playhead around the playback range when navigating the timeline.
+    pub fn get_wrap_timeline_navigation(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "wrap_timeline_navigation"))?;
+        x.extract()
+    }
+    /// Wrap the playhead around the playback range when navigating the timeline.
+    pub fn set_wrap_timeline_navigation(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "wrap_timeline_navigation"), v)
+    }
     /// User defined note for the render stamping.
     pub fn get_use_stamp_note(&self) -> PyResult<String> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_stamp_note"))?;
@@ -872,12 +903,17 @@ impl<'py> Scene<'py> {
     pub fn set_playback_loop_mode(&self, v: ScenePlaybackLoopMode) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "playback_loop_mode"), v)
     }
-    /// Compositor Nodes.
+    /// Compositor effects for this scene.
+    pub fn get_compositor_effects(&self) -> PyResult<SceneCompositorEffects<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "compositor_effects"))?;
+        x.extract()
+    }
+    /// Returns and sets the node group of the active scene compositor effect. Creates a new effect if none exists.
     pub fn get_compositing_node_group(&self) -> PyResult<Option<SomeNodeTree<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "compositing_node_group"))?;
         x.extract()
     }
-    /// Compositor Nodes.
+    /// Returns and sets the node group of the active scene compositor effect. Creates a new effect if none exists.
     pub fn set_compositing_node_group<T>(&self, v: Option<&T>) -> PyResult<()>
     where
         T: IsNodeTree<'py>,
@@ -1205,7 +1241,7 @@ impl<'py> Scene<'py> {
     /// Ensure sequence editor is valid in this scene.
     pub fn sequence_editor_create(
         &self,
-    ) -> PyResult<Option<SequenceEditor<'py>>>
+    ) -> PyResult<SequenceEditor<'py>>
     {
         let py = self.bound().py();
         let args = (

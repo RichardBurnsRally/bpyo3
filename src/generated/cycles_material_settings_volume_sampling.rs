@@ -21,7 +21,7 @@ pub enum CyclesMaterialSettingsVolumeSampling {
     Distance,
     /// Use equiangular sampling, best for volumes with low density with light inside or near the volume.
     Equiangular,
-    /// Combine distance and equi-angular sampling for volumes where neither method is ideal.
+    /// Combine distance and equiangular sampling for volumes where neither method is ideal.
     MultipleImportance,
 }
 impl CyclesMaterialSettingsVolumeSampling {

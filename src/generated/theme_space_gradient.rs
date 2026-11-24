@@ -26,12 +26,12 @@ impl<'py> ThemeSpaceGradient<'py> {
         }
         x.extract()
     }
-    pub fn get_title(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "title"))?;
+    pub fn get_header(&self) -> PyResult<[f32; 4]> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "header"))?;
         x.extract()
     }
-    pub fn set_title(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "title"), v)
+    pub fn set_header(&self, v: [f32; 4]) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "header"), v)
     }
     pub fn get_text(&self) -> PyResult<[f32; 3]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "text"))?;
@@ -46,26 +46,5 @@ impl<'py> ThemeSpaceGradient<'py> {
     }
     pub fn set_text_hi(&self, v: [f32; 3]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "text_hi"), v)
-    }
-    pub fn get_header(&self) -> PyResult<[f32; 4]> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "header"))?;
-        x.extract()
-    }
-    pub fn set_header(&self, v: [f32; 4]) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "header"), v)
-    }
-    pub fn get_header_text(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "header_text"))?;
-        x.extract()
-    }
-    pub fn set_header_text(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "header_text"), v)
-    }
-    pub fn get_header_text_hi(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "header_text_hi"))?;
-        x.extract()
-    }
-    pub fn set_header_text_hi(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "header_text_hi"), v)
     }
 }

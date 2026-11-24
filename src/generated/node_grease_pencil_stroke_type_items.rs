@@ -16,44 +16,48 @@ use crate::traits::*;
 use super::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Hash, Eq)]
-pub enum GeometryNodeMergeLayersMode {
-    /// Combine all layers which have the same name.
-    MergeByName,
-    /// Provide a custom group ID for each layer and all layers with the same ID will be merged into one.
-    MergeById,
+pub enum NodeGreasePencilStrokeTypeItems {
+    /// Set the color and opacity for the points of the stroke.
+    Stroke,
+    /// Set the color and opacity for the stroke fills.
+    Fill,
+    /// Set the color and opacity for stroke points and fills together.
+    Both,
 }
-impl GeometryNodeMergeLayersMode {
+impl NodeGreasePencilStrokeTypeItems {
     /// The python identifier for this enum value.
     pub fn to_py_name(self) -> &'static str {
         match self {
-            Self::MergeByName => "MERGE_BY_NAME",
-            Self::MergeById => "MERGE_BY_ID",
+            Self::Stroke => "STROKE",
+            Self::Fill => "FILL",
+            Self::Both => "BOTH",
         }
     }
 }
-impl std::fmt::Display for GeometryNodeMergeLayersMode {
+impl std::fmt::Display for NodeGreasePencilStrokeTypeItems {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.to_py_name())
     }
 }
-impl std::str::FromStr for GeometryNodeMergeLayersMode {
+impl std::str::FromStr for NodeGreasePencilStrokeTypeItems {
     type Err = PyErr;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
-            "MERGE_BY_NAME" => Ok(Self::MergeByName),
-            "MERGE_BY_ID" => Ok(Self::MergeById),
-            _ => Err(PyValueError::new_err(format!("invalid GeometryNodeMergeLayersMode: '{s}'"))),
+            "STROKE" => Ok(Self::Stroke),
+            "FILL" => Ok(Self::Fill),
+            "BOTH" => Ok(Self::Both),
+            _ => Err(PyValueError::new_err(format!("invalid NodeGreasePencilStrokeTypeItems: '{s}'"))),
         }
     }
 }
-impl<'a, 'py> FromPyObject<'a, 'py> for GeometryNodeMergeLayersMode {
+impl<'a, 'py> FromPyObject<'a, 'py> for NodeGreasePencilStrokeTypeItems {
     type Error = PyErr;
     fn extract(ob: Borrowed<'a, 'py, PyAny>) -> Result<Self, <Self as FromPyObject<'a, 'py>>::Error> {
         let str = ob.extract::<PyBackedStr>()?;
         str.parse()
     }
 }
-impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeMergeLayersMode {
+impl<'a, 'py> IntoPyObject<'py> for &'a NodeGreasePencilStrokeTypeItems {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;
@@ -61,7 +65,7 @@ impl<'a, 'py> IntoPyObject<'py> for &'a GeometryNodeMergeLayersMode {
         Ok(PyString::new(py, self.to_py_name()))
     }
 }
-impl<'py> IntoPyObject<'py> for GeometryNodeMergeLayersMode {
+impl<'py> IntoPyObject<'py> for NodeGreasePencilStrokeTypeItems {
     type Target = PyString;
     type Output = Bound<'py, <Self as IntoPyObject<'py>>::Target>;
     type Error = PyErr;

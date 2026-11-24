@@ -25,12 +25,16 @@ pub enum GetRegionView3DTarget {
     IsPerspective(Vec<bool>),
     IsOrthographicSideView(Vec<bool>),
     UseClipPlanes(Vec<bool>),
+    UseViewFlipX(Vec<bool>),
     ClipPlanes(Vec<[[f32; 4]; 6]>),
     ViewLocation(Vec<[f32; 3]>),
     ViewRotation(Vec<[f32; 4]>),
     ViewDistance(Vec<f32>),
     ViewCameraZoom(Vec<f32>),
     ViewCameraOffset(Vec<[f32; 2]>),
+    ViewCameraRoll(Vec<f32>),
+    PauseRender(Vec<bool>),
+    SupportPauseRender(Vec<bool>),
 }
 pub enum SetRegionView3DTarget {
     LockRotation(Vec<bool>),
@@ -40,12 +44,15 @@ pub enum SetRegionView3DTarget {
     IsPerspective(Vec<bool>),
     IsOrthographicSideView(Vec<bool>),
     UseClipPlanes(Vec<bool>),
+    UseViewFlipX(Vec<bool>),
     ClipPlanes(Vec<[[f32; 4]; 6]>),
     ViewLocation(Vec<[f32; 3]>),
     ViewRotation(Vec<[f32; 4]>),
     ViewDistance(Vec<f32>),
     ViewCameraZoom(Vec<f32>),
     ViewCameraOffset(Vec<[f32; 2]>),
+    ViewCameraRoll(Vec<f32>),
+    PauseRender(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for RegionView3D<'py> {
     type GetTarget = GetRegionView3DTarget;
@@ -63,12 +70,16 @@ impl BpyPropCollectionTarget for GetRegionView3DTarget {
             Self::IsPerspective(_) => "is_perspective".into(),
             Self::IsOrthographicSideView(_) => "is_orthographic_side_view".into(),
             Self::UseClipPlanes(_) => "use_clip_planes".into(),
+            Self::UseViewFlipX(_) => "use_view_flip_x".into(),
             Self::ClipPlanes(_) => "clip_planes".into(),
             Self::ViewLocation(_) => "view_location".into(),
             Self::ViewRotation(_) => "view_rotation".into(),
             Self::ViewDistance(_) => "view_distance".into(),
             Self::ViewCameraZoom(_) => "view_camera_zoom".into(),
             Self::ViewCameraOffset(_) => "view_camera_offset".into(),
+            Self::ViewCameraRoll(_) => "view_camera_roll".into(),
+            Self::PauseRender(_) => "pause_render".into(),
+            Self::SupportPauseRender(_) => "support_pause_render".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
@@ -82,12 +93,16 @@ impl BpyPropCollectionTarget for GetRegionView3DTarget {
             Self::IsPerspective(v) => TargetValues::Bool(v.as_slice()),
             Self::IsOrthographicSideView(v) => TargetValues::Bool(v.as_slice()),
             Self::UseClipPlanes(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseViewFlipX(v) => TargetValues::Bool(v.as_slice()),
             Self::ClipPlanes(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::ViewLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ViewRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ViewDistance(v) => TargetValues::F32(v.as_slice()),
             Self::ViewCameraZoom(v) => TargetValues::F32(v.as_slice()),
             Self::ViewCameraOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ViewCameraRoll(v) => TargetValues::F32(v.as_slice()),
+            Self::PauseRender(v) => TargetValues::Bool(v.as_slice()),
+            Self::SupportPauseRender(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
@@ -101,12 +116,16 @@ impl BpyPropCollectionTarget for GetRegionView3DTarget {
             Self::IsPerspective(_) => TargetValuesMut::Staged,
             Self::IsOrthographicSideView(_) => TargetValuesMut::Staged,
             Self::UseClipPlanes(_) => TargetValuesMut::Staged,
+            Self::UseViewFlipX(_) => TargetValuesMut::Staged,
             Self::ClipPlanes(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
             Self::ViewLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::ViewRotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::ViewDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ViewCameraZoom(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ViewCameraOffset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ViewCameraRoll(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::PauseRender(_) => TargetValuesMut::Staged,
+            Self::SupportPauseRender(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -177,6 +196,13 @@ impl BpyPropCollectionTarget for GetRegionView3DTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::UseViewFlipX(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::UseViewFlipX: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::ClipPlanes(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("GetRegionView3DTarget::ClipPlanes: wrong value kind"));
@@ -220,6 +246,27 @@ impl BpyPropCollectionTarget for GetRegionView3DTarget {
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
                 Ok(())
             },
+            Self::ViewCameraRoll(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::ViewCameraRoll: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::PauseRender(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::PauseRender: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::SupportPauseRender(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetRegionView3DTarget::SupportPauseRender: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
         }
     }
 }
@@ -233,12 +280,15 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
             Self::IsPerspective(_) => "is_perspective".into(),
             Self::IsOrthographicSideView(_) => "is_orthographic_side_view".into(),
             Self::UseClipPlanes(_) => "use_clip_planes".into(),
+            Self::UseViewFlipX(_) => "use_view_flip_x".into(),
             Self::ClipPlanes(_) => "clip_planes".into(),
             Self::ViewLocation(_) => "view_location".into(),
             Self::ViewRotation(_) => "view_rotation".into(),
             Self::ViewDistance(_) => "view_distance".into(),
             Self::ViewCameraZoom(_) => "view_camera_zoom".into(),
             Self::ViewCameraOffset(_) => "view_camera_offset".into(),
+            Self::ViewCameraRoll(_) => "view_camera_roll".into(),
+            Self::PauseRender(_) => "pause_render".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
@@ -250,12 +300,15 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
             Self::IsPerspective(v) => TargetValues::Bool(v.as_slice()),
             Self::IsOrthographicSideView(v) => TargetValues::Bool(v.as_slice()),
             Self::UseClipPlanes(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseViewFlipX(v) => TargetValues::Bool(v.as_slice()),
             Self::ClipPlanes(v) => TargetValues::F32(v.as_slice().as_flattened().as_flattened()),
             Self::ViewLocation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ViewRotation(v) => TargetValues::F32(v.as_slice().as_flattened()),
             Self::ViewDistance(v) => TargetValues::F32(v.as_slice()),
             Self::ViewCameraZoom(v) => TargetValues::F32(v.as_slice()),
             Self::ViewCameraOffset(v) => TargetValues::F32(v.as_slice().as_flattened()),
+            Self::ViewCameraRoll(v) => TargetValues::F32(v.as_slice()),
+            Self::PauseRender(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
@@ -267,12 +320,15 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
             Self::IsPerspective(_) => TargetValuesMut::Staged,
             Self::IsOrthographicSideView(_) => TargetValuesMut::Staged,
             Self::UseClipPlanes(_) => TargetValuesMut::Staged,
+            Self::UseViewFlipX(_) => TargetValuesMut::Staged,
             Self::ClipPlanes(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut().as_flattened_mut()),
             Self::ViewLocation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::ViewRotation(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
             Self::ViewDistance(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ViewCameraZoom(v) => TargetValuesMut::F32(v.as_mut_slice()),
             Self::ViewCameraOffset(v) => TargetValuesMut::F32(v.as_mut_slice().as_flattened_mut()),
+            Self::ViewCameraRoll(v) => TargetValuesMut::F32(v.as_mut_slice()),
+            Self::PauseRender(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -327,6 +383,13 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::UseViewFlipX(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::UseViewFlipX: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
             Self::ClipPlanes(v) => {
                 let OwnedTargetValues::F32(raw) = values else {
                     return Err(PyValueError::new_err("SetRegionView3DTarget::ClipPlanes: wrong value kind"));
@@ -368,6 +431,20 @@ impl BpyPropCollectionTarget for SetRegionView3DTarget {
                     return Err(PyValueError::new_err("SetRegionView3DTarget::ViewCameraOffset: wrong value kind"));
                 };
                 *v = raw.chunks_exact(2).map(|c| c.try_into().unwrap()).collect();
+                Ok(())
+            },
+            Self::ViewCameraRoll(v) => {
+                let OwnedTargetValues::F32(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::ViewCameraRoll: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::PauseRender(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetRegionView3DTarget::PauseRender: wrong value kind"));
+                };
+                *v = raw;
                 Ok(())
             },
         }
@@ -457,6 +534,15 @@ impl<'py> RegionView3D<'py> {
     pub fn set_use_clip_planes(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_clip_planes"), v)
     }
+    /// Flip view horizontally.
+    pub fn get_use_view_flip_x(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_view_flip_x"))?;
+        x.extract()
+    }
+    /// Flip view horizontally.
+    pub fn set_use_view_flip_x(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_view_flip_x"), v)
+    }
     pub fn get_clip_planes(&self) -> PyResult<[[f32; 4]; 6]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "clip_planes"))?;
         x.extract()
@@ -508,6 +594,29 @@ impl<'py> RegionView3D<'py> {
     /// View shift in camera view.
     pub fn set_view_camera_offset(&self, v: [f32; 2]) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "view_camera_offset"), v)
+    }
+    /// Roll angle in camera view.
+    pub fn get_view_camera_roll(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "view_camera_roll"))?;
+        x.extract()
+    }
+    /// Roll angle in camera view.
+    pub fn set_view_camera_roll(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "view_camera_roll"), v)
+    }
+    /// Pause the rendered viewport.
+    pub fn get_pause_render(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "pause_render"))?;
+        x.extract()
+    }
+    /// Pause the rendered viewport.
+    pub fn set_pause_render(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "pause_render"), v)
+    }
+    /// The render engine currently rendering this viewport can be paused and resumed.
+    pub fn get_support_pause_render(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "support_pause_render"))?;
+        x.extract()
     }
     /// Recalculate the view matrices.
     pub fn update(

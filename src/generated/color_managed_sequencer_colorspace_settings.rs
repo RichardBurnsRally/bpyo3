@@ -29,4 +29,13 @@ impl<'py> ColorManagedSequencerColorspaceSettings<'py> {
     pub fn set_name(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
+    /// Identifier of the color space that works across OpenColorIO configurations, as defined by the ASWF Color Interop Forum.
+    pub fn get_interop_id(&self) -> PyResult<ColorSpaceInteropIdDefaultItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "interop_id"))?;
+        x.extract()
+    }
+    /// Identifier of the color space that works across OpenColorIO configurations, as defined by the ASWF Color Interop Forum.
+    pub fn set_interop_id(&self, v: ColorSpaceInteropIdDefaultItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "interop_id"), v)
+    }
 }

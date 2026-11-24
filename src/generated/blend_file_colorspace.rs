@@ -35,4 +35,19 @@ impl<'py> BlendFileColorspace<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "is_missing_opencolorio_config"))?;
         x.extract()
     }
+    /// The requested OpenColorIO config failed to load.
+    pub fn get_is_failed_opencolorio_config(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_failed_opencolorio_config"))?;
+        x.extract()
+    }
+    /// File path or URI of the OpenColorIO configuration currently in use.
+    pub fn get_ocio_config_path(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "ocio_config_path"))?;
+        x.extract()
+    }
+    /// Where the OpenColorIO configuration came from.
+    pub fn get_ocio_config_source(&self) -> PyResult<BlendFileColorspaceOcioConfigSource> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "ocio_config_source"))?;
+        x.extract()
+    }
 }

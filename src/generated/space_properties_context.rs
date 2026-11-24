@@ -19,14 +19,16 @@ use super::*;
 pub enum SpacePropertiesContext {
     /// Active Tool and Workspace settings.
     Tool,
-    /// Scene Properties.
-    Scene,
     /// Render Properties.
     Render,
     /// Output Properties.
     Output,
+    /// Scene Properties.
+    Scene,
     /// View Layer Properties.
     ViewLayer,
+    /// Procedural scene post-processing.
+    Compositor,
     /// World Properties.
     World,
     /// Collection Properties.
@@ -63,10 +65,11 @@ impl SpacePropertiesContext {
     pub fn to_py_name(self) -> &'static str {
         match self {
             Self::Tool => "TOOL",
-            Self::Scene => "SCENE",
             Self::Render => "RENDER",
             Self::Output => "OUTPUT",
+            Self::Scene => "SCENE",
             Self::ViewLayer => "VIEW_LAYER",
+            Self::Compositor => "COMPOSITOR",
             Self::World => "WORLD",
             Self::Collection => "COLLECTION",
             Self::Object => "OBJECT",
@@ -95,10 +98,11 @@ impl std::str::FromStr for SpacePropertiesContext {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
             "TOOL" => Ok(Self::Tool),
-            "SCENE" => Ok(Self::Scene),
             "RENDER" => Ok(Self::Render),
             "OUTPUT" => Ok(Self::Output),
+            "SCENE" => Ok(Self::Scene),
             "VIEW_LAYER" => Ok(Self::ViewLayer),
+            "COMPOSITOR" => Ok(Self::Compositor),
             "WORLD" => Ok(Self::World),
             "COLLECTION" => Ok(Self::Collection),
             "OBJECT" => Ok(Self::Object),

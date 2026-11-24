@@ -54,6 +54,8 @@ pub enum SpaceTypeItems {
     Spreadsheet,
     /// Edit persistent configuration settings.
     Preferences,
+    /// Manage the current Blender project.
+    Project,
 }
 impl SpaceTypeItems {
     /// The python identifier for this enum value.
@@ -78,6 +80,7 @@ impl SpaceTypeItems {
             Self::FileBrowser => "FILE_BROWSER",
             Self::Spreadsheet => "SPREADSHEET",
             Self::Preferences => "PREFERENCES",
+            Self::Project => "PROJECT",
         }
     }
 }
@@ -109,6 +112,7 @@ impl std::str::FromStr for SpaceTypeItems {
             "FILE_BROWSER" => Ok(Self::FileBrowser),
             "SPREADSHEET" => Ok(Self::Spreadsheet),
             "PREFERENCES" => Ok(Self::Preferences),
+            "PROJECT" => Ok(Self::Project),
             _ => Err(PyValueError::new_err(format!("invalid SpaceTypeItems: '{s}'"))),
         }
     }

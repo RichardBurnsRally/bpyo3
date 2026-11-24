@@ -252,9 +252,17 @@ impl<'py> BlendData<'py> {
         }
         x.extract()
     }
-    /// Read-only list of all IDs listed in Blender data-base.
+    /// Read-only list of all IDs listed in Blender data-base. Warning: Order is not guaranteed and should be considered an internal implementation detail.
     pub fn get_all_ids(&self) -> PyResult<BpyPropCollection<'py, SomeID<'py>>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "all_ids"))?;
+        x.extract()
+    }
+    /// The currently active Blender project, if any.
+    pub fn get_project(&self) -> PyResult<BlenderProject<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "project"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.project: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
         x.extract()
     }
     /// Pack the given linked ID and its dependencies into current blendfile.

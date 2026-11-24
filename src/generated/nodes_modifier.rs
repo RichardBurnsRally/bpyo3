@@ -55,10 +55,6 @@ impl<'py> NodesModifier<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "bakes"))?;
         x.extract()
     }
-    pub fn get_panels(&self) -> PyResult<NodesModifierPanels<'py>> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "panels"))?;
-        x.extract()
-    }
     pub fn get_show_group_selector(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_group_selector"))?;
         x.extract()

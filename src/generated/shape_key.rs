@@ -270,12 +270,12 @@ impl<'py> ShapeKey<'py> {
     pub fn set_relative_key(&self, v: &ShapeKey<'py>) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "relative_key"), v)
     }
-    /// Toggle this shape key.
+    /// Toggle the effect of the shape key.
     pub fn get_mute(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "mute"))?;
         x.extract()
     }
-    /// Toggle this shape key.
+    /// Toggle the effect of the shape key.
     pub fn set_mute(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "mute"), v)
     }
@@ -288,21 +288,21 @@ impl<'py> ShapeKey<'py> {
     pub fn set_lock_shape(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "lock_shape"), v)
     }
-    /// Minimum for slider.
+    /// Lowest value allowed by the shape key slider.
     pub fn get_slider_min(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "slider_min"))?;
         x.extract()
     }
-    /// Minimum for slider.
+    /// Lowest value allowed by the shape key slider.
     pub fn set_slider_min(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "slider_min"), v)
     }
-    /// Maximum for slider.
+    /// Highest value allowed by the shape key slider.
     pub fn get_slider_max(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "slider_max"))?;
         x.extract()
     }
-    /// Maximum for slider.
+    /// Highest value allowed by the shape key slider.
     pub fn set_slider_max(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "slider_max"), v)
     }

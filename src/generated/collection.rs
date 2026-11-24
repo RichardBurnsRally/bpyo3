@@ -298,6 +298,14 @@ impl<'py> Collection<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "collection_children"))?;
         x.extract()
     }
+    /// Import Handler configured for the collection.
+    pub fn get_importer(&self) -> PyResult<CollectionImport<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "importer"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.importer: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
     /// Export Handlers configured for the collection.
     pub fn get_exporters(&self) -> PyResult<CollectionExports<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "exporters"))?;

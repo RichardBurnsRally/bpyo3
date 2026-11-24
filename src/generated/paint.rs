@@ -196,6 +196,27 @@ pub trait IsPaint<'py>: BpyStruct<'py> {
     fn set_show_jitter_curve(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_jitter_curve"), v)
     }
+    fn get_show_hardness_curve(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_hardness_curve"))?;
+        x.extract()
+    }
+    fn set_show_hardness_curve(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_hardness_curve"), v)
+    }
+    fn get_show_auto_smooth_curve(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_auto_smooth_curve"))?;
+        x.extract()
+    }
+    fn set_show_auto_smooth_curve(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_auto_smooth_curve"), v)
+    }
+    fn get_show_spacing_curve(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_spacing_curve"))?;
+        x.extract()
+    }
+    fn set_show_spacing_curve(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_spacing_curve"), v)
+    }
     fn get_unified_paint_settings(&self) -> PyResult<UnifiedPaintSettings<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "unified_paint_settings"))?;
         if x.is_none() {

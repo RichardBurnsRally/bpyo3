@@ -110,6 +110,15 @@ impl<'py> SceneEEVEE<'py> {
     pub fn set_use_shadow_jitter_viewport(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_shadow_jitter_viewport"), v)
     }
+    /// Limit the render time. Zero disables the limit..
+    pub fn get_time_limit(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "time_limit"))?;
+        x.extract()
+    }
+    /// Limit the render time. Zero disables the limit..
+    pub fn set_time_limit(&self, v: f32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "time_limit"), v)
+    }
     /// If non-zero, the maximum value for lights contribution on a surface. Higher values will be scaled down to avoid too much noise and slow convergence at the cost of accuracy. Used by light objects..
     pub fn get_clamp_surface_direct(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "clamp_surface_direct"))?;

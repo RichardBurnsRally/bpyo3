@@ -110,4 +110,13 @@ impl<'py> CyclesObjectSettings<'py> {
     pub fn set_is_caustics_receiver(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "is_caustics_receiver"), v)
     }
+    /// Unique name used in the code and scripting.
+    pub fn get_name(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
+        x.extract()
+    }
+    /// Unique name used in the code and scripting.
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
+    }
 }

@@ -2428,12 +2428,12 @@ impl<'py> Object<'py> {
     pub fn set_is_shadow_catcher(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "is_shadow_catcher"), v)
     }
-    /// Object visibility to raycast rays. Implicitly false for Blended materials..
+    /// Object visibility to raycast rays. Implicitly false for Blended materials in EEVEE..
     pub fn get_visible_raycast(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "visible_raycast"))?;
         x.extract()
     }
-    /// Object visibility to raycast rays. Implicitly false for Blended materials..
+    /// Object visibility to raycast rays. Implicitly false for Blended materials in EEVEE..
     pub fn set_visible_raycast(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "visible_raycast"), v)
     }
@@ -2774,6 +2774,24 @@ impl<'py> Object<'py> {
             return Err(PyValueError::new_err(format!("{}.cycles: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
         }
         x.extract()
+    }
+    /// Changes the rotation mode and converts all animation to match that new mode.
+    pub fn convert_rotation_mode(
+        &self,
+        rotation_mode: ObjectRotationModeItems,
+        bake: Option<bool>,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+            rotation_mode,
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = bake {
+            kwargs.set_item(intern!(py, "bake"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "convert_rotation_mode"), args, Some(&kwargs))?;
+        Ok(())
     }
     /// Test if the object is selected. The selection state is per view layer..
     pub fn select_get(
@@ -3132,7 +3150,7 @@ impl<'py> Object<'py> {
     /// Find armature influencing this object as a parent or via a modifier.
     pub fn find_armature(
         &self,
-    ) -> PyResult<Object<'py>>
+    ) -> PyResult<Option<Object<'py>>>
     {
         let py = self.bound().py();
         let args = (

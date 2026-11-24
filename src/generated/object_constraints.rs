@@ -35,6 +35,7 @@ impl<'py> ObjectConstraints<'py> {
     /// Add a new constraint to this object.
     pub fn new<A>(
         &self,
+        name: Option<&str>,
     ) -> PyResult<A>
     where
         A: IsConstraint<'py> + IntoItems<ConstraintTypeItems>,
@@ -43,7 +44,11 @@ impl<'py> ObjectConstraints<'py> {
         let args = (
             A::INTO_ITEMS.into_pyobject(py)?,
         );
-        let result = self.bound().call_method(intern!(py, "new"), args, None)?;
+        let kwargs = PyDict::new(py);
+        if let Some(v) = name {
+            kwargs.set_item(intern!(py, "name"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "new"), args, Some(&kwargs))?;
         Ok(A::unchecked_from_bound(result))
     }
     /// Remove a constraint from this object.

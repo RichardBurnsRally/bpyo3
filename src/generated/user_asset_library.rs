@@ -19,10 +19,13 @@ pub enum GetUserAssetLibraryTarget {
     Enabled(Vec<bool>),
     UseRelativePath(Vec<bool>),
     UseRemoteUrl(Vec<bool>),
+    UseAuthToken(Vec<bool>),
+    IsProjectDefined(Vec<bool>),
 }
 pub enum SetUserAssetLibraryTarget {
     Enabled(Vec<bool>),
     UseRelativePath(Vec<bool>),
+    UseAuthToken(Vec<bool>),
 }
 impl<'py> HasBpyPropCollectionTargets for UserAssetLibrary<'py> {
     type GetTarget = GetUserAssetLibraryTarget;
@@ -34,6 +37,8 @@ impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
             Self::Enabled(_) => "enabled".into(),
             Self::UseRelativePath(_) => "use_relative_path".into(),
             Self::UseRemoteUrl(_) => "use_remote_url".into(),
+            Self::UseAuthToken(_) => "use_auth_token".into(),
+            Self::IsProjectDefined(_) => "is_project_defined".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
@@ -41,6 +46,8 @@ impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
             Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRelativePath(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRemoteUrl(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAuthToken(v) => TargetValues::Bool(v.as_slice()),
+            Self::IsProjectDefined(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
@@ -48,6 +55,8 @@ impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
             Self::Enabled(_) => TargetValuesMut::Staged,
             Self::UseRelativePath(_) => TargetValuesMut::Staged,
             Self::UseRemoteUrl(_) => TargetValuesMut::Staged,
+            Self::UseAuthToken(_) => TargetValuesMut::Staged,
+            Self::IsProjectDefined(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -73,6 +82,20 @@ impl BpyPropCollectionTarget for GetUserAssetLibraryTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::UseAuthToken(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserAssetLibraryTarget::UseAuthToken: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::IsProjectDefined(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("GetUserAssetLibraryTarget::IsProjectDefined: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
         }
     }
 }
@@ -81,18 +104,21 @@ impl BpyPropCollectionTarget for SetUserAssetLibraryTarget {
         match self {
             Self::Enabled(_) => "enabled".into(),
             Self::UseRelativePath(_) => "use_relative_path".into(),
+            Self::UseAuthToken(_) => "use_auth_token".into(),
         }
     }
     fn values(&self) -> TargetValues<'_> {
         match self {
             Self::Enabled(v) => TargetValues::Bool(v.as_slice()),
             Self::UseRelativePath(v) => TargetValues::Bool(v.as_slice()),
+            Self::UseAuthToken(v) => TargetValues::Bool(v.as_slice()),
         }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
         match self {
             Self::Enabled(_) => TargetValuesMut::Staged,
             Self::UseRelativePath(_) => TargetValuesMut::Staged,
+            Self::UseAuthToken(_) => TargetValuesMut::Staged,
         }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
@@ -111,6 +137,13 @@ impl BpyPropCollectionTarget for SetUserAssetLibraryTarget {
                 *v = raw;
                 Ok(())
             },
+            Self::UseAuthToken(v) => {
+                let OwnedTargetValues::Bool(raw) = values else {
+                    return Err(PyValueError::new_err("SetUserAssetLibraryTarget::UseAuthToken: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
         }
     }
 }
@@ -119,64 +152,174 @@ bpy_struct!(
     /// Settings to define a reusable library for Asset Browsers to use.
     UserAssetLibrary, UserAssetLibraryPy, "UserAssetLibrary"
 );
-impl<'py> UserAssetLibrary<'py> {
+impl<'py> IsUserAssetLibrary<'py> for UserAssetLibrary<'py> {}
+/// Settings to define a reusable library for Asset Browsers to use.
+pub trait IsUserAssetLibrary<'py>: BpyStruct<'py> {
     /// Identifier (not necessarily unique) for the asset library.
-    pub fn get_name(&self) -> PyResult<String> {
+    fn get_name(&self) -> PyResult<String> {
         let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
     /// Identifier (not necessarily unique) for the asset library.
-    pub fn set_name(&self, v: &str) -> PyResult<()> {
+    fn set_name(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "name"), v)
     }
-    /// Path to a directory with .blend files to use as an asset library.
-    pub fn get_path(&self) -> PyResult<String> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "path"))?;
-        x.extract()
-    }
-    /// Path to a directory with .blend files to use as an asset library.
-    pub fn set_path(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "path"), v)
-    }
     /// Enable the asset library.
-    pub fn get_enabled(&self) -> PyResult<bool> {
+    fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "enabled"))?;
         x.extract()
     }
     /// Enable the asset library.
-    pub fn set_enabled(&self, v: bool) -> PyResult<()> {
+    fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
     /// Remote URL to the asset library.
-    pub fn get_remote_url(&self) -> PyResult<String> {
+    fn get_remote_url(&self) -> PyResult<String> {
         let x = self.bound().getattr(intern!(self.bound().py(), "remote_url"))?;
         x.extract()
     }
     /// Remote URL to the asset library.
-    pub fn set_remote_url(&self, v: &str) -> PyResult<()> {
+    fn set_remote_url(&self, v: &str) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "remote_url"), v)
     }
     /// Determine how the asset will be imported, unless overridden by the Asset Browser.
-    pub fn get_import_method(&self) -> PyResult<AssetImportMethodItems> {
+    fn get_import_method(&self) -> PyResult<AssetImportMethodItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "import_method"))?;
         x.extract()
     }
     /// Determine how the asset will be imported, unless overridden by the Asset Browser.
-    pub fn set_import_method(&self, v: AssetImportMethodItems) -> PyResult<()> {
+    fn set_import_method(&self, v: AssetImportMethodItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "import_method"), v)
     }
     /// Use relative path when linking assets from this asset library.
-    pub fn get_use_relative_path(&self) -> PyResult<bool> {
+    fn get_use_relative_path(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_relative_path"))?;
         x.extract()
     }
     /// Use relative path when linking assets from this asset library.
-    pub fn set_use_relative_path(&self, v: bool) -> PyResult<()> {
+    fn set_use_relative_path(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_relative_path"), v)
     }
     /// Synchronize the asset library with a remote URL.
-    pub fn get_use_remote_url(&self) -> PyResult<bool> {
+    fn get_use_remote_url(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_remote_url"))?;
         x.extract()
+    }
+    /// Asset library requires an authentication token.
+    fn get_use_auth_token(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_auth_token"))?;
+        x.extract()
+    }
+    /// Asset library requires an authentication token.
+    fn set_use_auth_token(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_auth_token"), v)
+    }
+    /// Personal authentication token, may be required by some asset libraries.
+    fn get_auth_token(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "auth_token"))?;
+        x.extract()
+    }
+    /// Personal authentication token, may be required by some asset libraries.
+    fn set_auth_token(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "auth_token"), v)
+    }
+    /// Signifies if the asset library is defined by a project.
+    fn get_is_project_defined(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "is_project_defined"))?;
+        x.extract()
+    }
+    /// Identifier of the extension defining this asset library (repository module and package ID), empty for user defined libraries.
+    fn get_extension_id(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "extension_id"))?;
+        x.extract()
+    }
+    /// Identifier of the extension defining this asset library (repository module and package ID), empty for user defined libraries.
+    fn set_extension_id(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "extension_id"), v)
+    }
+    /// The unique identifier for the asset library.
+    fn get_uuid(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "uuid"))?;
+        x.extract()
+    }
+    /// If the UUID is invalid for the asset, the invalid string will be available here..
+    fn get_invalid_uuid(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "invalid_uuid"))?;
+        x.extract()
+    }
+    /// Check if this asset library can be used, this matches "enabled" except asset libraries defined by extensions also require their repository to be enabled.
+    fn is_available(
+        &self,
+    ) -> PyResult<bool>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let result = self.bound().call_method(intern!(py, "is_available"), args, None)?;
+        Ok(result.extract()?)
+    }
+}
+pub enum SomeUserAssetLibrary<'py> {
+    PreferencesAssetLibrary(PreferencesAssetLibrary<'py>),
+    ProjectAssetLibrary(ProjectAssetLibrary<'py>),
+    /// A subtype these bindings don't know (e.g. from an addon).
+    Unknown(Bound<'py, PyAny>),
+}
+impl<'py> IsUserAssetLibrary<'py> for SomeUserAssetLibrary<'py> {}
+impl<'py> SomeUserAssetLibrary<'py> {
+    fn from_bound_checked(raw: Bound<'py, PyAny>) -> PyResult<Self> {
+        let variants: &[(&str, fn(Bound<'py, PyAny>) -> Self)] = &[
+            ("PreferencesAssetLibrary", |b| Self::PreferencesAssetLibrary(PreferencesAssetLibrary::unchecked_from_bound(b))),
+            ("ProjectAssetLibrary", |b| Self::ProjectAssetLibrary(ProjectAssetLibrary::unchecked_from_bound(b))),
+        ];
+        let typ: String = raw.get_type().name()?.extract()?;
+        for (name, ctor) in variants {
+            if typ == *name {
+                return Ok(ctor(raw));
+            }
+        }
+        // Python-defined subclasses (e.g. addon types) don't match by
+        // exact name; fall back to isinstance against bpy.types.
+        if let Ok(types) = raw.py().import("bpy").and_then(|m| m.getattr("types")) {
+            for (name, ctor) in variants {
+                if let Ok(cls) = types.getattr(*name) {
+                    if raw.is_instance(&cls).unwrap_or(false) {
+                        return Ok(ctor(raw));
+                    }
+                }
+            }
+        }
+        Ok(Self::Unknown(raw))
+    }
+}
+impl<'py> BpyStruct<'py> for SomeUserAssetLibrary<'py> {
+    const PYTHON_TYPE: &'static str = "UserAssetLibrary";
+    fn unchecked_from_bound(raw: Bound<'py, PyAny>) -> Self {
+        Self::from_bound_checked(raw).unwrap()
+    }
+    fn bound(&self) -> &Bound<'py, PyAny> {
+        match self {
+            Self::PreferencesAssetLibrary(x) => x.bound(),
+            Self::ProjectAssetLibrary(x) => x.bound(),
+            Self::Unknown(b) => b,
+        }
+    }
+}
+impl<'py> IntoPyObject<'py> for SomeUserAssetLibrary<'py> {
+    type Target = PyAny;
+    type Output = Bound<'py, Self::Target>;
+    type Error = PyErr;
+    fn into_pyobject(self, py: Python<'py>) -> Result<Self::Output, Self::Error> {
+        match self {
+            Self::PreferencesAssetLibrary(x) => x.into_pyobject(py),
+            Self::ProjectAssetLibrary(x) => x.into_pyobject(py),
+            Self::Unknown(b) => Ok(b),
+        }
+    }
+}
+impl<'py> FromPyObject<'_, 'py> for SomeUserAssetLibrary<'py> {
+    type Error = PyErr;
+    fn extract(ob: Borrowed<'_, 'py, PyAny>) -> Result<Self, Self::Error> {
+        Self::from_bound_checked(ob.to_owned())
     }
 }

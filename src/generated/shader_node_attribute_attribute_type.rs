@@ -25,6 +25,8 @@ pub enum ShaderNodeAttributeAttributeType {
     Instancer,
     /// The attribute is associated with the View Layer, Scene or World that is being rendered.
     ViewLayer,
+    /// The attribute is associated with the Light that is being rendered.
+    Light,
 }
 impl ShaderNodeAttributeAttributeType {
     /// The python identifier for this enum value.
@@ -34,6 +36,7 @@ impl ShaderNodeAttributeAttributeType {
             Self::Object => "OBJECT",
             Self::Instancer => "INSTANCER",
             Self::ViewLayer => "VIEW_LAYER",
+            Self::Light => "LIGHT",
         }
     }
 }
@@ -50,6 +53,7 @@ impl std::str::FromStr for ShaderNodeAttributeAttributeType {
             "OBJECT" => Ok(Self::Object),
             "INSTANCER" => Ok(Self::Instancer),
             "VIEW_LAYER" => Ok(Self::ViewLayer),
+            "LIGHT" => Ok(Self::Light),
             _ => Err(PyValueError::new_err(format!("invalid ShaderNodeAttributeAttributeType: '{s}'"))),
         }
     }

@@ -20,6 +20,18 @@ bpy_struct!(
     AssetLibraryCollection, AssetLibraryCollectionPy, "AssetLibraryCollection"
 );
 impl<'py> AssetLibraryCollection<'py> {
+    /// The asset library being edited in the Preferences UI.
+    pub fn get_active(&self) -> PyResult<Option<SomeUserAssetLibrary<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
+        x.extract()
+    }
+    /// The asset library being edited in the Preferences UI.
+    pub fn set_active<T>(&self, v: Option<&T>) -> PyResult<()>
+    where
+        T: IsUserAssetLibrary<'py>,
+    {
+        self.bound().setattr(intern!(self.bound().py(), "active"), v.map(|x| x.bound()))
+    }
 }
 impl<'py> IsBpyPropCollection<'py> for AssetLibraryCollection<'py> {
     type Item = UserAssetLibrary<'py>;

@@ -146,13 +146,49 @@ impl<'py> SequencerToolSettings<'py> {
         self.bound().setattr(intern!(self.bound().py(), "snap_distance"), v)
     }
     /// How to resolve overlap after transformation.
-    pub fn get_overlap_mode(&self) -> PyResult<SequencerToolSettingsOverlapMode> {
+    pub fn get_overlap_mode(&self) -> PyResult<StripOverlapModeItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "overlap_mode"))?;
         x.extract()
     }
     /// How to resolve overlap after transformation.
-    pub fn set_overlap_mode(&self, v: SequencerToolSettingsOverlapMode) -> PyResult<()> {
+    pub fn set_overlap_mode(&self, v: StripOverlapModeItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "overlap_mode"), v)
+    }
+    /// Ripple strips on other channels too, else only strips on the same channels as the edited strips.
+    pub fn get_ripple_all_channels(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "ripple_all_channels"))?;
+        x.extract()
+    }
+    /// Ripple strips on other channels too, else only strips on the same channels as the edited strips.
+    pub fn set_ripple_all_channels(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "ripple_all_channels"), v)
+    }
+    /// Ripple markers along with strips.
+    pub fn get_ripple_markers(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "ripple_markers"))?;
+        x.extract()
+    }
+    /// Ripple markers along with strips.
+    pub fn set_ripple_markers(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "ripple_markers"), v)
+    }
+    /// Delete strip contents inside the removed ranges on rippled channels so later strips close the full gap, else ripple later strips only as far as they can.
+    pub fn get_ripple_clear_ranges(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "ripple_clear_ranges"))?;
+        x.extract()
+    }
+    /// Delete strip contents inside the removed ranges on rippled channels so later strips close the full gap, else ripple later strips only as far as they can.
+    pub fn set_ripple_clear_ranges(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "ripple_clear_ranges"), v)
+    }
+    /// Split strips at the leftmost edited handle and push the remainder aside, else ripple only as far as needed to resolve the overlap.
+    pub fn get_ripple_insert(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "ripple_insert"))?;
+        x.extract()
+    }
+    /// Split strips at the leftmost edited handle and push the remainder aside, else ripple only as far as needed to resolve the overlap.
+    pub fn set_ripple_insert(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "ripple_insert"), v)
     }
     /// Rotation or scaling pivot point.
     pub fn get_pivot_point(&self) -> PyResult<SequencerToolSettingsPivotPoint> {

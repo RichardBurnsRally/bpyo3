@@ -101,6 +101,15 @@ impl<'py> SpaceNodeOverlay<'py> {
     pub fn set_show_render_size(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_render_size"), v)
     }
+    /// Display overlay text.
+    pub fn get_show_text_info(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_text_info"))?;
+        x.extract()
+    }
+    /// Display overlay text.
+    pub fn set_show_text_info(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_text_info"), v)
+    }
     /// Opacity of the darkened overlay outside the render region.
     pub fn get_passepartout_alpha(&self) -> PyResult<f32> {
         let x = self.bound().getattr(intern!(self.bound().py(), "passepartout_alpha"))?;

@@ -35,13 +35,6 @@ impl<'py> SpaceProperties<'py> {
     pub fn set_show_properties_tool(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_properties_tool"), v)
     }
-    pub fn get_show_properties_scene(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_scene"))?;
-        x.extract()
-    }
-    pub fn set_show_properties_scene(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "show_properties_scene"), v)
-    }
     pub fn get_show_properties_render(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_render"))?;
         x.extract()
@@ -56,12 +49,26 @@ impl<'py> SpaceProperties<'py> {
     pub fn set_show_properties_output(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_properties_output"), v)
     }
+    pub fn get_show_properties_scene(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_scene"))?;
+        x.extract()
+    }
+    pub fn set_show_properties_scene(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_scene"), v)
+    }
     pub fn get_show_properties_view_layer(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_view_layer"))?;
         x.extract()
     }
     pub fn set_show_properties_view_layer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_properties_view_layer"), v)
+    }
+    pub fn get_show_properties_compositor(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_compositor"))?;
+        x.extract()
+    }
+    pub fn set_show_properties_compositor(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_properties_compositor"), v)
     }
     pub fn get_show_properties_world(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "show_properties_world"))?;

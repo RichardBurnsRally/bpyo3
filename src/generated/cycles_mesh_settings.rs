@@ -20,4 +20,13 @@ bpy_struct!(
 );
 impl<'py> IsPropertyGroup<'py> for CyclesMeshSettings<'py> {}
 impl<'py> CyclesMeshSettings<'py> {
+    /// Unique name used in the code and scripting.
+    pub fn get_name(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
+        x.extract()
+    }
+    /// Unique name used in the code and scripting.
+    pub fn set_name(&self, v: &str) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "name"), v)
+    }
 }

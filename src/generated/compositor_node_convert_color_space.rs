@@ -32,6 +32,15 @@ impl<'py> CompositorNodeConvertColorSpace<'py> {
     pub fn set_from_color_space(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "from_color_space"), v)
     }
+    /// Interop ID of the input color space.
+    pub fn get_from_interop_id(&self) -> PyResult<ColorSpaceInteropIdDefaultItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "from_interop_id"))?;
+        x.extract()
+    }
+    /// Interop ID of the input color space.
+    pub fn set_from_interop_id(&self, v: ColorSpaceInteropIdDefaultItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "from_interop_id"), v)
+    }
     /// Color space of the output image.
     pub fn get_to_color_space(&self) -> PyResult<ColorSpaceConvertDefaultItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "to_color_space"))?;
@@ -40,6 +49,15 @@ impl<'py> CompositorNodeConvertColorSpace<'py> {
     /// Color space of the output image.
     pub fn set_to_color_space(&self, v: ColorSpaceConvertDefaultItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "to_color_space"), v)
+    }
+    /// Interop ID of the output color space.
+    pub fn get_to_interop_id(&self) -> PyResult<ColorSpaceInteropIdDefaultItems> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "to_interop_id"))?;
+        x.extract()
+    }
+    /// Interop ID of the output color space.
+    pub fn set_to_interop_id(&self, v: ColorSpaceInteropIdDefaultItems) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "to_interop_id"), v)
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]

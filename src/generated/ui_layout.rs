@@ -43,17 +43,19 @@ pub struct UILayoutGridFlowArgs {
 /// Optional arguments for [`UILayout::textbox`].
 #[derive(Default)]
 pub struct UILayoutTextboxArgs<'a> {
-    pub initial_visible_lines: Option<i32>,
-    pub placeholder: Option<&'a str>,
+    pub text: Option<&'a str>,
     pub text_ctxt: Option<&'a str>,
     pub translate: Option<bool>,
+    pub initial_visible_lines: Option<i32>,
+    pub placeholder: Option<&'a str>,
 }
 /// Optional arguments for [`UILayout::textbox_with_state`].
 #[derive(Default)]
 pub struct UILayoutTextboxWithStateArgs<'a> {
-    pub placeholder: Option<&'a str>,
+    pub text: Option<&'a str>,
     pub text_ctxt: Option<&'a str>,
     pub translate: Option<bool>,
+    pub placeholder: Option<&'a str>,
 }
 /// Optional arguments for [`UILayout::prop`].
 #[derive(Default)]
@@ -167,6 +169,24 @@ pub struct UILayoutLabelArgs<'a> {
     pub icon: Option<IconItems>,
     pub icon_value: Option<i32>,
 }
+/// Optional arguments for [`UILayout::label_multiline`].
+#[derive(Default)]
+pub struct UILayoutLabelMultilineArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub icon: Option<IconItems>,
+    pub icon_value: Option<i32>,
+    pub alignment: Option<UILayoutLabelMultilineAlignment>,
+    pub max_lines: Option<i32>,
+}
+/// Optional arguments for [`UILayout::label_markdown`].
+#[derive(Default)]
+pub struct UILayoutLabelMarkdownArgs<'a> {
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+}
 /// Optional arguments for [`UILayout::link`].
 #[derive(Default)]
 pub struct UILayoutLinkArgs<'a> {
@@ -271,6 +291,17 @@ pub struct UILayoutTemplateSearchPreviewArgs<'a> {
     pub rows: Option<i32>,
     pub cols: Option<i32>,
 }
+/// Optional arguments for [`UILayout::template_filepath`].
+#[derive(Default)]
+pub struct UILayoutTemplateFilepathArgs<'a> {
+    pub open: Option<&'a str>,
+    pub filter_glob: Option<&'a str>,
+    pub text: Option<&'a str>,
+    pub text_ctxt: Option<&'a str>,
+    pub translate: Option<bool>,
+    pub placeholder: Option<&'a str>,
+    pub split_name: Option<bool>,
+}
 /// Optional arguments for [`UILayout::template_path_builder`].
 #[derive(Default)]
 pub struct UILayoutTemplatePathBuilderArgs<'a> {
@@ -322,6 +353,13 @@ pub struct UILayoutTemplateListArgs<'a> {
     pub sort_reverse: Option<bool>,
     pub sort_lock: Option<bool>,
 }
+/// Optional arguments for [`UILayout::template_recent_files`].
+#[derive(Default)]
+pub struct UILayoutTemplateRecentFilesArgs {
+    pub rows: Option<i32>,
+    pub filter: Option<UILayoutTemplateRecentFilesFilter>,
+    pub project_ratio: Option<f32>,
+}
 /// Optional arguments for [`UILayout::template_event_from_keymap_item`].
 #[derive(Default)]
 pub struct UILayoutTemplateEventFromKeymapItemArgs<'a> {
@@ -351,10 +389,12 @@ bpy_struct!(
     UILayout, UILayoutPy, "UILayout"
 );
 impl<'py> UILayout<'py> {
+    /// When false, all items within this layout are grayed out. Values can still be changed and interactions are allowed.
     pub fn get_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "active"))?;
         x.extract()
     }
+    /// When false, all items within this layout are grayed out. Values can still be changed and interactions are allowed.
     pub fn set_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "active"), v)
     }
@@ -385,12 +425,12 @@ impl<'py> UILayout<'py> {
     pub fn set_operator_context(&self, v: OperatorContextItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "operator_context"), v)
     }
-    /// When false, this (sub)layout is grayed out.
+    /// When false, all items within this layout are grayed out. Values cannot be changed and interactions are disabled.
     pub fn get_enabled(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "enabled"))?;
         x.extract()
     }
-    /// When false, this (sub)layout is grayed out.
+    /// When false, all items within this layout are grayed out. Values cannot be changed and interactions are disabled.
     pub fn set_enabled(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "enabled"), v)
     }
@@ -461,6 +501,11 @@ impl<'py> UILayout<'py> {
     }
     pub fn set_use_property_split(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_property_split"), v)
+    }
+    /// Factor used by the layout system when property split is enabled.
+    pub fn get_property_split_factor(&self) -> PyResult<f32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "property_split_factor"))?;
+        x.extract()
     }
     pub fn get_use_property_decorate(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_property_decorate"))?;
@@ -656,17 +701,20 @@ impl<'py> UILayout<'py> {
             property,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = args.initial_visible_lines {
-            kwargs.set_item(intern!(py, "initial_visible_lines"), v)?;
-        }
-        if let Some(v) = args.placeholder {
-            kwargs.set_item(intern!(py, "placeholder"), v)?;
+        if let Some(v) = args.text {
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
             kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
             kwargs.set_item(intern!(py, "translate"), v)?;
+        }
+        if let Some(v) = args.initial_visible_lines {
+            kwargs.set_item(intern!(py, "initial_visible_lines"), v)?;
+        }
+        if let Some(v) = args.placeholder {
+            kwargs.set_item(intern!(py, "placeholder"), v)?;
         }
         let result = self.bound().call_method(intern!(py, "textbox"), call_args, Some(&kwargs))?;
         Ok(())
@@ -687,14 +735,17 @@ impl<'py> UILayout<'py> {
             textbox_state,
         );
         let kwargs = PyDict::new(py);
-        if let Some(v) = args.placeholder {
-            kwargs.set_item(intern!(py, "placeholder"), v)?;
+        if let Some(v) = args.text {
+            kwargs.set_item(intern!(py, "text"), v)?;
         }
         if let Some(v) = args.text_ctxt {
             kwargs.set_item(intern!(py, "text_ctxt"), v)?;
         }
         if let Some(v) = args.translate {
             kwargs.set_item(intern!(py, "translate"), v)?;
+        }
+        if let Some(v) = args.placeholder {
+            kwargs.set_item(intern!(py, "placeholder"), v)?;
         }
         let result = self.bound().call_method(intern!(py, "textbox_with_state"), call_args, Some(&kwargs))?;
         Ok(())
@@ -1147,6 +1198,62 @@ impl<'py> UILayout<'py> {
             kwargs.set_item(intern!(py, "icon_value"), v)?;
         }
         let result = self.bound().call_method(intern!(py, "label"), call_args, Some(&kwargs))?;
+        Ok(())
+    }
+    /// Displays multiline text in the layout..
+    pub fn label_multiline(
+        &self,
+        args: UILayoutLabelMultilineArgs,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let call_args = (
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = args.text {
+            kwargs.set_item(intern!(py, "text"), v)?;
+        }
+        if let Some(v) = args.text_ctxt {
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
+        }
+        if let Some(v) = args.translate {
+            kwargs.set_item(intern!(py, "translate"), v)?;
+        }
+        if let Some(v) = args.icon {
+            kwargs.set_item(intern!(py, "icon"), v)?;
+        }
+        if let Some(v) = args.icon_value {
+            kwargs.set_item(intern!(py, "icon_value"), v)?;
+        }
+        if let Some(v) = args.alignment {
+            kwargs.set_item(intern!(py, "alignment"), v)?;
+        }
+        if let Some(v) = args.max_lines {
+            kwargs.set_item(intern!(py, "max_lines"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "label_multiline"), call_args, Some(&kwargs))?;
+        Ok(())
+    }
+    /// Displays markdown-formatted text in the layout. Only a subset of markdown is supported including headers, lists, bold/italic/code text, links, quotes, horizontal rules..
+    pub fn label_markdown(
+        &self,
+        args: UILayoutLabelMarkdownArgs,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let call_args = (
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = args.text {
+            kwargs.set_item(intern!(py, "text"), v)?;
+        }
+        if let Some(v) = args.text_ctxt {
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
+        }
+        if let Some(v) = args.translate {
+            kwargs.set_item(intern!(py, "translate"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "label_markdown"), call_args, Some(&kwargs))?;
         Ok(())
     }
     /// Item. Displays a url that can be clicked in the layout..
@@ -1650,6 +1757,44 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method(intern!(py, "template_search_preview"), call_args, Some(&kwargs))?;
         Ok(())
     }
+    /// Define a file or directory path text widget, with a button to its right to open a filebrowser. Only for String properties with a Filepath or Dirpath subtype..
+    pub fn template_filepath(
+        &self,
+        data: &AnyType<'py>,
+        property: &str,
+        args: UILayoutTemplateFilepathArgs,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let call_args = (
+            data,
+            property,
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = args.open {
+            kwargs.set_item(intern!(py, "open"), v)?;
+        }
+        if let Some(v) = args.filter_glob {
+            kwargs.set_item(intern!(py, "filter_glob"), v)?;
+        }
+        if let Some(v) = args.text {
+            kwargs.set_item(intern!(py, "text"), v)?;
+        }
+        if let Some(v) = args.text_ctxt {
+            kwargs.set_item(intern!(py, "text_ctxt"), v)?;
+        }
+        if let Some(v) = args.translate {
+            kwargs.set_item(intern!(py, "translate"), v)?;
+        }
+        if let Some(v) = args.placeholder {
+            kwargs.set_item(intern!(py, "placeholder"), v)?;
+        }
+        if let Some(v) = args.split_name {
+            kwargs.set_item(intern!(py, "split_name"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "template_filepath"), call_args, Some(&kwargs))?;
+        Ok(())
+    }
     /// template_path_builder.
     pub fn template_path_builder<T0>(
         &self,
@@ -1700,6 +1845,17 @@ impl<'py> UILayout<'py> {
         let args = (
         );
         let result = self.bound().call_method(intern!(py, "template_strip_modifiers"), args, None)?;
+        Ok(())
+    }
+    /// Generates the UI layout for the scene compositor effects stack.
+    pub fn template_scene_compositor_effects(
+        &self,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let result = self.bound().call_method(intern!(py, "template_scene_compositor_effects"), args, None)?;
         Ok(())
     }
     /// Generates the UI layout for the collection importer.
@@ -1943,7 +2099,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method(intern!(py, "template_icon_view"), call_args, Some(&kwargs))?;
         Ok(())
     }
-    /// Item. A histogramm widget to analyze imaga data..
+    /// Item. A histogram widget to analyze image data..
     pub fn template_histogram(
         &self,
         data: &AnyType<'py>,
@@ -1958,7 +2114,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method(intern!(py, "template_histogram"), args, None)?;
         Ok(())
     }
-    /// Item. A waveform widget to analyze imaga data..
+    /// Item. A waveform widget to analyze image data..
     pub fn template_waveform(
         &self,
         data: &AnyType<'py>,
@@ -1973,7 +2129,7 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method(intern!(py, "template_waveform"), args, None)?;
         Ok(())
     }
-    /// Item. A vectorscope widget to analyze imaga data..
+    /// Item. A vectorscope widget to analyze image data..
     pub fn template_vectorscope(
         &self,
         data: &AnyType<'py>,
@@ -2622,8 +2778,30 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method(intern!(py, "template_cache_file_layers"), args, None)?;
         Ok(())
     }
-    /// Show list of recently saved .blend files.
+    /// Show list of recently saved .blend files, with active project files first.
     pub fn template_recent_files(
+        &self,
+        args: UILayoutTemplateRecentFilesArgs,
+    ) -> PyResult<i32>
+    {
+        let py = self.bound().py();
+        let call_args = (
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = args.rows {
+            kwargs.set_item(intern!(py, "rows"), v)?;
+        }
+        if let Some(v) = args.filter {
+            kwargs.set_item(intern!(py, "filter"), v)?;
+        }
+        if let Some(v) = args.project_ratio {
+            kwargs.set_item(intern!(py, "project_ratio"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "template_recent_files"), call_args, Some(&kwargs))?;
+        Ok(result.extract()?)
+    }
+    /// Show list of recently opened projects.
+    pub fn template_recent_projects(
         &self,
         rows: Option<i32>,
     ) -> PyResult<i32>
@@ -2635,8 +2813,19 @@ impl<'py> UILayout<'py> {
         if let Some(v) = rows {
             kwargs.set_item(intern!(py, "rows"), v)?;
         }
-        let result = self.bound().call_method(intern!(py, "template_recent_files"), args, Some(&kwargs))?;
+        let result = self.bound().call_method(intern!(py, "template_recent_projects"), args, Some(&kwargs))?;
         Ok(result.extract()?)
+    }
+    /// Show the splash artwork of the active project, with buttons to set and clear it.
+    pub fn template_project_splash(
+        &self,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let result = self.bound().call_method(intern!(py, "template_project_splash"), args, None)?;
+        Ok(())
     }
     /// Item. A text button to set the active file browser path..
     pub fn template_file_select_path(
@@ -2703,6 +2892,17 @@ impl<'py> UILayout<'py> {
         let result = self.bound().call_method(intern!(py, "template_bone_collection_tree"), args, None)?;
         Ok(())
     }
+    /// Show current project's asset library tree.
+    pub fn template_project_asset_libraries_tree(
+        &self,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let result = self.bound().call_method(intern!(py, "template_project_asset_libraries_tree"), args, None)?;
+        Ok(())
+    }
     /// View of the active Grease Pencil layer tree.
     pub fn template_grease_pencil_layer_tree(
         &self,
@@ -2740,6 +2940,21 @@ impl<'py> UILayout<'py> {
             node.bound(),
         );
         let result = self.bound().call_method(intern!(py, "template_node_inputs"), args, None)?;
+        Ok(())
+    }
+    /// Show the compositor node group input values for a compositor effect strip.
+    pub fn template_compositor_strip_inputs<T0>(
+        &self,
+        strip: &T0,
+    ) -> PyResult<()>
+    where
+        T0: IsStrip<'py>,
+    {
+        let py = self.bound().py();
+        let args = (
+            strip.bound(),
+        );
+        let result = self.bound().call_method(intern!(py, "template_compositor_strip_inputs"), args, None)?;
         Ok(())
     }
     /// Create a button to open an asset shelf in a popover.

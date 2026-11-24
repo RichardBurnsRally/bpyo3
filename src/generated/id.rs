@@ -274,6 +274,11 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "session_uid"))?;
         x.extract()
     }
+    /// Hash representing a unique version of a packed linked data and all of its dependencies.
+    fn get_deep_hash(&self) -> PyResult<String> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "deep_hash"))?;
+        x.extract()
+    }
     /// Whether this ID is runtime-only, evaluated data-block, or actual data from .blend file.
     fn get_is_evaluated(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "is_evaluated"))?;
@@ -361,7 +366,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         }
         x.extract()
     }
-    /// Weak reference to a data-block in another library .blend file (used to re-use already appended data instead of appending new copies).
+    /// Weak reference to the data-block in a library .blend file this originated from. For re-use of already appended data and linked editable assets.
     fn get_library_weak_reference(&self) -> PyResult<LibraryWeakReference<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "library_weak_reference"))?;
         if x.is_none() {
@@ -612,7 +617,7 @@ pub trait IsID<'py>: BpyStruct<'py> {
         let result = self.bound().call_method(intern!(py, "animation_data_clear"), args, None)?;
         Ok(())
     }
-    /// Tag the ID to update its display data, e.g. when calling :class:`bpy.types.Scene.update`.
+    /// Tag the ID to update its display data, e.g. when calling :class:`bpy.types.ViewLayer.update`.
     fn update_tag(
         &self,
         refresh: Option<HashSet<IDUpdateTagRefresh>>,

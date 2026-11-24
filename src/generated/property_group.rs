@@ -64,10 +64,6 @@ pub trait IsPropertyGroup<'py>: BpyStruct<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "name"))?;
         x.extract()
     }
-    /// Unique name used in the code and scripting, can be re-defined in Python sub-classes if needed.
-    fn set_name(&self, v: &str) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "name"), v)
-    }
     /// DEBUG ONLY. Internal access to runtime-defined RNA data storage, intended solely for testing and debugging purposes. Do not access it in regular scripting work, and in particular, do not assume that it contains writable data.
     fn bl_system_properties_get(
         &self,

@@ -56,4 +56,22 @@ impl<'py> ViewLayerEEVEE<'py> {
     pub fn set_ambient_occlusion_distance(&self, v: f32) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "ambient_occlusion_distance"), v)
     }
+    /// Deliver denoising passes.
+    pub fn get_denoising_store_passes(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_store_passes"))?;
+        x.extract()
+    }
+    /// Deliver denoising passes.
+    pub fn set_denoising_store_passes(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "denoising_store_passes"), v)
+    }
+    /// Use roughness-based weighting of the albedo for the denoising feature passes.
+    pub fn get_denoising_pass_use_albedo_roughness_weighting(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "denoising_pass_use_albedo_roughness_weighting"))?;
+        x.extract()
+    }
+    /// Use roughness-based weighting of the albedo for the denoising feature passes.
+    pub fn set_denoising_pass_use_albedo_roughness_weighting(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "denoising_pass_use_albedo_roughness_weighting"), v)
+    }
 }

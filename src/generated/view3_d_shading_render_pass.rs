@@ -34,6 +34,11 @@ pub enum View3DShadingRenderPass {
     Cryptoobject,
     Cryptoasset,
     Cryptomaterial,
+    DenoisingDepth,
+    DenoisingNormal,
+    DenoisingRoughness,
+    DiffuseAlbedo,
+    SpecularAlbedo,
     Aov,
 }
 impl View3DShadingRenderPass {
@@ -57,6 +62,11 @@ impl View3DShadingRenderPass {
             Self::Cryptoobject => "CryptoObject",
             Self::Cryptoasset => "CryptoAsset",
             Self::Cryptomaterial => "CryptoMaterial",
+            Self::DenoisingDepth => "DENOISING_DEPTH",
+            Self::DenoisingNormal => "DENOISING_NORMAL",
+            Self::DenoisingRoughness => "DENOISING_ROUGHNESS",
+            Self::DiffuseAlbedo => "DIFFUSE_ALBEDO",
+            Self::SpecularAlbedo => "SPECULAR_ALBEDO",
             Self::Aov => "AOV",
         }
     }
@@ -87,6 +97,11 @@ impl std::str::FromStr for View3DShadingRenderPass {
             "CryptoObject" => Ok(Self::Cryptoobject),
             "CryptoAsset" => Ok(Self::Cryptoasset),
             "CryptoMaterial" => Ok(Self::Cryptomaterial),
+            "DENOISING_DEPTH" => Ok(Self::DenoisingDepth),
+            "DENOISING_NORMAL" => Ok(Self::DenoisingNormal),
+            "DENOISING_ROUGHNESS" => Ok(Self::DenoisingRoughness),
+            "DIFFUSE_ALBEDO" => Ok(Self::DiffuseAlbedo),
+            "SPECULAR_ALBEDO" => Ok(Self::SpecularAlbedo),
             "AOV" => Ok(Self::Aov),
             _ => Err(PyValueError::new_err(format!("invalid View3DShadingRenderPass: '{s}'"))),
         }

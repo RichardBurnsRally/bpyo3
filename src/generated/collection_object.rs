@@ -16,8 +16,12 @@ use crate::traits::*;
 use super::*;
 
 pub enum GetCollectionObjectTarget {
+    SortIndex(Vec<i32>),
+    ParentedSortIndex(Vec<i32>),
 }
 pub enum SetCollectionObjectTarget {
+    SortIndex(Vec<i32>),
+    ParentedSortIndex(Vec<i32>),
 }
 impl<'py> HasBpyPropCollectionTargets for CollectionObject<'py> {
     type GetTarget = GetCollectionObjectTarget;
@@ -25,30 +29,78 @@ impl<'py> HasBpyPropCollectionTargets for CollectionObject<'py> {
 }
 impl BpyPropCollectionTarget for GetCollectionObjectTarget {
     fn attribute_name(&self) -> String {
-        panic!("should be impossible")
+        match self {
+            Self::SortIndex(_) => "sort_index".into(),
+            Self::ParentedSortIndex(_) => "parented_sort_index".into(),
+        }
     }
     fn values(&self) -> TargetValues<'_> {
-        panic!("should be impossible")
+        match self {
+            Self::SortIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ParentedSortIndex(v) => TargetValues::I32(v.as_slice()),
+        }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
-        panic!("should be impossible")
+        match self {
+            Self::SortIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ParentedSortIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
-        panic!("should be impossible")
+        match self {
+            Self::SortIndex(v) => {
+                let OwnedTargetValues::I32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionObjectTarget::SortIndex: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::ParentedSortIndex(v) => {
+                let OwnedTargetValues::I32(raw) = values else {
+                    return Err(PyValueError::new_err("GetCollectionObjectTarget::ParentedSortIndex: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+        }
     }
 }
 impl BpyPropCollectionTarget for SetCollectionObjectTarget {
     fn attribute_name(&self) -> String {
-        panic!("should be impossible")
+        match self {
+            Self::SortIndex(_) => "sort_index".into(),
+            Self::ParentedSortIndex(_) => "parented_sort_index".into(),
+        }
     }
     fn values(&self) -> TargetValues<'_> {
-        panic!("should be impossible")
+        match self {
+            Self::SortIndex(v) => TargetValues::I32(v.as_slice()),
+            Self::ParentedSortIndex(v) => TargetValues::I32(v.as_slice()),
+        }
     }
     fn values_mut(&mut self) -> TargetValuesMut<'_> {
-        panic!("should be impossible")
+        match self {
+            Self::SortIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+            Self::ParentedSortIndex(v) => TargetValuesMut::I32(v.as_mut_slice()),
+        }
     }
     fn set_values(&mut self, values: OwnedTargetValues) -> PyResult<()> {
-        panic!("should be impossible")
+        match self {
+            Self::SortIndex(v) => {
+                let OwnedTargetValues::I32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionObjectTarget::SortIndex: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+            Self::ParentedSortIndex(v) => {
+                let OwnedTargetValues::I32(raw) = values else {
+                    return Err(PyValueError::new_err("SetCollectionObjectTarget::ParentedSortIndex: wrong value kind"));
+                };
+                *v = raw;
+                Ok(())
+            },
+        }
     }
 }
 
@@ -57,6 +109,24 @@ bpy_struct!(
     CollectionObject, CollectionObjectPy, "CollectionObject"
 );
 impl<'py> CollectionObject<'py> {
+    /// Custom sort index of the object in the collection.
+    pub fn get_sort_index(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "sort_index"))?;
+        x.extract()
+    }
+    /// Custom sort index of the object in the collection.
+    pub fn set_sort_index(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "sort_index"), v)
+    }
+    /// Custom sort index when the object is shown under a parent of another object.
+    pub fn get_parented_sort_index(&self) -> PyResult<i32> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "parented_sort_index"))?;
+        x.extract()
+    }
+    /// Custom sort index when the object is shown under a parent of another object.
+    pub fn set_parented_sort_index(&self, v: i32) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "parented_sort_index"), v)
+    }
     /// Light linking settings of the collection.
     pub fn get_light_linking(&self) -> PyResult<CollectionLightLinking<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "light_linking"))?;

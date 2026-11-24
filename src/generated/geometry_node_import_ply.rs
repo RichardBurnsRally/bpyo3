@@ -38,13 +38,13 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeImportPLYInputNodeSocketStringF
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeImportPLYOutputNodeSocketGeometry {
-    Mesh,
+    Geometry,
 }
 impl<'py> IndexedNodeSocket<'py> for GeometryNodeImportPLYOutputNodeSocketGeometry {
     type SocketType = NodeSocketGeometry<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Mesh => 0,
+            Self::Geometry => 0,
         }
     }
 }

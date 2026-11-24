@@ -37,6 +37,15 @@ impl<'py> SequencerTimelineOverlay<'py> {
     pub fn set_waveform_display_style(&self, v: SequencerTimelineOverlayWaveformDisplayStyle) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "waveform_display_style"), v)
     }
+    /// Display strip thumbnails.
+    pub fn get_show_thumbnails(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_thumbnails"))?;
+        x.extract()
+    }
+    /// Display strip thumbnails.
+    pub fn set_show_thumbnails(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_thumbnails"), v)
+    }
     /// How thumbnails are displayed.
     pub fn get_thumbnail_display_style(&self) -> PyResult<SequencerTimelineOverlayThumbnailDisplayStyle> {
         let x = self.bound().getattr(intern!(self.bound().py(), "thumbnail_display_style"))?;

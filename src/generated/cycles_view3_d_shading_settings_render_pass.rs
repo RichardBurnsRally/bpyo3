@@ -65,8 +65,12 @@ pub enum CyclesView3DShadingSettingsRenderPass {
     DenoisingNormal,
     /// Roughness pass used by denoiser.
     DenoisingRoughness,
+    /// Depth pass used by denoiser.
+    DenoisingDepth,
     /// Backward motion pass used by denoiser.
     DenoisingBackwardMotion,
+    /// Specular motion pass used by denoiser.
+    DenoisingSpecularMotion,
     /// Per-pixel number of samples.
     SampleCount,
 }
@@ -98,7 +102,9 @@ impl CyclesView3DShadingSettingsRenderPass {
             Self::DenoisingSpecularAlbedo => "DENOISING_SPECULAR_ALBEDO",
             Self::DenoisingNormal => "DENOISING_NORMAL",
             Self::DenoisingRoughness => "DENOISING_ROUGHNESS",
+            Self::DenoisingDepth => "DENOISING_DEPTH",
             Self::DenoisingBackwardMotion => "DENOISING_BACKWARD_MOTION",
+            Self::DenoisingSpecularMotion => "DENOISING_SPECULAR_MOTION",
             Self::SampleCount => "SAMPLE_COUNT",
         }
     }
@@ -136,7 +142,9 @@ impl std::str::FromStr for CyclesView3DShadingSettingsRenderPass {
             "DENOISING_SPECULAR_ALBEDO" => Ok(Self::DenoisingSpecularAlbedo),
             "DENOISING_NORMAL" => Ok(Self::DenoisingNormal),
             "DENOISING_ROUGHNESS" => Ok(Self::DenoisingRoughness),
+            "DENOISING_DEPTH" => Ok(Self::DenoisingDepth),
             "DENOISING_BACKWARD_MOTION" => Ok(Self::DenoisingBackwardMotion),
+            "DENOISING_SPECULAR_MOTION" => Ok(Self::DenoisingSpecularMotion),
             "SAMPLE_COUNT" => Ok(Self::SampleCount),
             _ => Err(PyValueError::new_err(format!("invalid CyclesView3DShadingSettingsRenderPass: '{s}'"))),
         }

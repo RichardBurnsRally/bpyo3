@@ -48,12 +48,16 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfGlassInputNodeSocketColor {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeBsdfGlassInputNodeSocketFloatFactor {
     Roughness,
+    Anisotropy,
+    Rotation,
 }
 impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfGlassInputNodeSocketFloatFactor {
     type SocketType = NodeSocketFloatFactor<'py>;
     fn socket_index(self) -> usize {
         match self {
             Self::Roughness => 1,
+            Self::Anisotropy => 2,
+            Self::Rotation => 3,
         }
     }
 }
@@ -67,21 +71,23 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfGlassInputNodeSocketFloat {
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::IOR => 2,
-            Self::Weight => 4,
-            Self::ThinFilmIOR => 6,
+            Self::IOR => 4,
+            Self::Weight => 7,
+            Self::ThinFilmIOR => 9,
         }
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeBsdfGlassInputNodeSocketVector {
     Normal,
+    Tangent,
 }
 impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfGlassInputNodeSocketVector {
     type SocketType = NodeSocketVector<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Normal => 3,
+            Self::Normal => 5,
+            Self::Tangent => 6,
         }
     }
 }
@@ -93,7 +99,7 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeBsdfGlassInputNodeSocketFloatWave
     type SocketType = NodeSocketFloatWavelength<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::ThinFilmThickness => 5,
+            Self::ThinFilmThickness => 8,
         }
     }
 }

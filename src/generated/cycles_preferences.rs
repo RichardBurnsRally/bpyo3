@@ -98,6 +98,16 @@ impl<'py> CyclesPreferences<'py> {
         let result = self.bound().call_method(intern!(py, "has_active_device"), args, None)?;
         Ok(())
     }
+    pub fn has_dlss_gpu_devices(
+        &self,
+    ) -> PyResult<()>
+    {
+        let py = self.bound().py();
+        let args = (
+        );
+        let result = self.bound().call_method(intern!(py, "has_dlss_gpu_devices"), args, None)?;
+        Ok(())
+    }
     pub fn has_multi_device(
         &self,
     ) -> PyResult<()>

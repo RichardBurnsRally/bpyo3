@@ -21,6 +21,8 @@ pub enum WindowManagerExtensionType {
     All,
     /// Only show add-ons.
     Addon,
+    /// Only show asset libraries.
+    AssetLibrary,
     /// Only show themes.
     Theme,
 }
@@ -30,6 +32,7 @@ impl WindowManagerExtensionType {
         match self {
             Self::All => "ALL",
             Self::Addon => "ADDON",
+            Self::AssetLibrary => "ASSET_LIBRARY",
             Self::Theme => "THEME",
         }
     }
@@ -45,6 +48,7 @@ impl std::str::FromStr for WindowManagerExtensionType {
         match s {
             "ALL" => Ok(Self::All),
             "ADDON" => Ok(Self::Addon),
+            "ASSET_LIBRARY" => Ok(Self::AssetLibrary),
             "THEME" => Ok(Self::Theme),
             _ => Err(PyValueError::new_err(format!("invalid WindowManagerExtensionType: '{s}'"))),
         }

@@ -66,12 +66,14 @@ impl<'py> SpaceOutliner<'py> {
     pub fn set_use_filter_complete(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_filter_complete"), v)
     }
-    pub fn get_use_sort_alpha(&self) -> PyResult<bool> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "use_sort_alpha"))?;
+    /// Sorting method for Outliner elements.
+    pub fn get_sort_method(&self) -> PyResult<SpaceOutlinerSortMethod> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "sort_method"))?;
         x.extract()
     }
-    pub fn set_use_sort_alpha(&self, v: bool) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "use_sort_alpha"), v)
+    /// Sorting method for Outliner elements.
+    pub fn set_sort_method(&self, v: SpaceOutlinerSortMethod) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "sort_method"), v)
     }
     /// Sync outliner selection with other editors.
     pub fn get_use_sync_select(&self) -> PyResult<bool> {
@@ -91,14 +93,32 @@ impl<'py> SpaceOutliner<'py> {
     pub fn set_show_mode_column(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "show_mode_column"), v)
     }
-    /// Scroll the active item into view when it changes outside of the Outliner.
+    /// Scroll the active item into view when it changes outside of the outliner.
     pub fn get_scroll_to_active(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "scroll_to_active"))?;
         x.extract()
     }
-    /// Scroll the active item into view when it changes outside of the Outliner.
+    /// Scroll the active item into view when it changes outside of the outliner.
     pub fn set_scroll_to_active(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "scroll_to_active"), v)
+    }
+    /// Uncollapse the active item when scrolling it into view.
+    pub fn get_expand_on_focus(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "expand_on_focus"))?;
+        x.extract()
+    }
+    /// Uncollapse the active item when scrolling it into view.
+    pub fn set_expand_on_focus(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "expand_on_focus"), v)
+    }
+    /// Display a column showing the number of users for each data-block.
+    pub fn get_show_users_column(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "show_users_column"))?;
+        x.extract()
+    }
+    /// Display a column showing the number of users for each data-block.
+    pub fn set_show_users_column(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "show_users_column"), v)
     }
     /// Exclude from view layer.
     pub fn get_show_restrict_column_enable(&self) -> PyResult<bool> {
@@ -313,5 +333,95 @@ impl<'py> SpaceOutliner<'py> {
     /// For libraries with overrides created, show the overridden values that are defined/controlled automatically (e.g. to make users of an overridden data-block point to the override data, not the original linked data).
     pub fn set_use_filter_lib_override_system(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_filter_lib_override_system"), v)
+    }
+    /// Show object data.
+    pub fn get_use_filter_object_data(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_object_data"))?;
+        x.extract()
+    }
+    /// Show object data.
+    pub fn set_use_filter_object_data(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_object_data"), v)
+    }
+    /// Show animation data.
+    pub fn get_use_filter_object_animation(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_object_animation"))?;
+        x.extract()
+    }
+    /// Show animation data.
+    pub fn set_use_filter_object_animation(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_object_animation"), v)
+    }
+    /// Show object constraints.
+    pub fn get_use_filter_object_constraints(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_object_constraints"))?;
+        x.extract()
+    }
+    /// Show object constraints.
+    pub fn set_use_filter_object_constraints(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_object_constraints"), v)
+    }
+    /// Show object shape keys.
+    pub fn get_use_filter_object_shape_keys(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_object_shape_keys"))?;
+        x.extract()
+    }
+    /// Show object shape keys.
+    pub fn set_use_filter_object_shape_keys(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_object_shape_keys"), v)
+    }
+    /// Show object materials.
+    pub fn get_use_filter_object_materials(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_object_materials"))?;
+        x.extract()
+    }
+    /// Show object materials.
+    pub fn set_use_filter_object_materials(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_object_materials"), v)
+    }
+    /// Show object vertex groups.
+    pub fn get_use_filter_object_vertex_groups(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_object_vertex_groups"))?;
+        x.extract()
+    }
+    /// Show object vertex groups.
+    pub fn set_use_filter_object_vertex_groups(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_object_vertex_groups"), v)
+    }
+    /// Show object modifiers.
+    pub fn get_use_filter_object_modifiers(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_object_modifiers"))?;
+        x.extract()
+    }
+    /// Show object modifiers.
+    pub fn set_use_filter_object_modifiers(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_object_modifiers"), v)
+    }
+    /// Show armature bone collections.
+    pub fn get_use_filter_bone_collections(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_bone_collections"))?;
+        x.extract()
+    }
+    /// Show armature bone collections.
+    pub fn set_use_filter_bone_collections(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_bone_collections"), v)
+    }
+    /// Show grease pencil effects.
+    pub fn get_use_filter_grease_pencil_effects(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_grease_pencil_effects"))?;
+        x.extract()
+    }
+    /// Show grease pencil effects.
+    pub fn set_use_filter_grease_pencil_effects(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_grease_pencil_effects"), v)
+    }
+    /// Show pose bones of armatures.
+    pub fn get_use_filter_pose_bones(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_filter_pose_bones"))?;
+        x.extract()
+    }
+    /// Show pose bones of armatures.
+    pub fn set_use_filter_pose_bones(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_filter_pose_bones"), v)
     }
 }

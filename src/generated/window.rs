@@ -148,6 +148,11 @@ impl<'py> Window<'py> {
     pub fn set_scene(&self, v: &Scene<'py>) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "scene"), v)
     }
+    /// Areas at the edges of the window that are not part of the flexible screen layout (such as top and status bar).
+    pub fn get_global_areas(&self) -> PyResult<BpyPropCollection<'py, Area<'py>>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "global_areas"))?;
+        x.extract()
+    }
     /// Active workspace showing in the window.
     pub fn get_workspace(&self) -> PyResult<WorkSpace<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "workspace"))?;

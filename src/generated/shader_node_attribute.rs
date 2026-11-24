@@ -41,6 +41,18 @@ impl<'py> ShaderNodeAttribute<'py> {
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum ShaderNodeAttributeInputNodeSocketInt {
+    LightIndex,
+}
+impl<'py> IndexedNodeSocket<'py> for ShaderNodeAttributeInputNodeSocketInt {
+    type SocketType = NodeSocketInt<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::LightIndex => 0,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ShaderNodeAttributeOutputNodeSocketColor {
     Color,
 }
@@ -78,6 +90,7 @@ impl<'py> IndexedNodeSocket<'py> for ShaderNodeAttributeOutputNodeSocketFloat {
         }
     }
 }
+impl<'py> HasInputSocket<'py, ShaderNodeAttributeInputNodeSocketInt> for ShaderNodeAttribute<'py> {}
 impl<'py> HasOutputSocket<'py, ShaderNodeAttributeOutputNodeSocketColor> for ShaderNodeAttribute<'py> {}
 impl<'py> HasOutputSocket<'py, ShaderNodeAttributeOutputNodeSocketVector> for ShaderNodeAttribute<'py> {}
 impl<'py> HasOutputSocket<'py, ShaderNodeAttributeOutputNodeSocketFloat> for ShaderNodeAttribute<'py> {}

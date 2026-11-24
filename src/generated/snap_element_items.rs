@@ -21,6 +21,8 @@ pub enum SnapElementItems {
     Increment,
     /// Snap to grid.
     Grid,
+    /// Snap to origins.
+    Origin,
     /// Snap to vertices.
     Vertex,
     /// Snap to edges.
@@ -46,6 +48,7 @@ impl SnapElementItems {
         match self {
             Self::Increment => "INCREMENT",
             Self::Grid => "GRID",
+            Self::Origin => "ORIGIN",
             Self::Vertex => "VERTEX",
             Self::Edge => "EDGE",
             Self::Face => "FACE",
@@ -69,6 +72,7 @@ impl std::str::FromStr for SnapElementItems {
         match s {
             "INCREMENT" => Ok(Self::Increment),
             "GRID" => Ok(Self::Grid),
+            "ORIGIN" => Ok(Self::Origin),
             "VERTEX" => Ok(Self::Vertex),
             "EDGE" => Ok(Self::Edge),
             "FACE" => Ok(Self::Face),

@@ -28,13 +28,6 @@ impl<'py> ThemeFileBrowser<'py> {
         }
         x.extract()
     }
-    pub fn get_selected_file(&self) -> PyResult<[f32; 3]> {
-        let x = self.bound().getattr(intern!(self.bound().py(), "selected_file"))?;
-        x.extract()
-    }
-    pub fn set_selected_file(&self, v: [f32; 3]) -> PyResult<()> {
-        self.bound().setattr(intern!(self.bound().py(), "selected_file"), v)
-    }
     /// Overlay color on every other row.
     pub fn get_row_alternate(&self) -> PyResult<[f32; 4]> {
         let x = self.bound().getattr(intern!(self.bound().py(), "row_alternate"))?;

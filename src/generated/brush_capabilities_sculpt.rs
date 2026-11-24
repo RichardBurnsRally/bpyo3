@@ -36,6 +36,10 @@ impl<'py> BrushCapabilitiesSculpt<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "has_hardness"))?;
         x.extract()
     }
+    pub fn get_has_tip_roundness(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "has_tip_roundness"))?;
+        x.extract()
+    }
     pub fn get_has_topology_rake(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "has_topology_rake"))?;
         x.extract()

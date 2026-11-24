@@ -23,11 +23,13 @@ impl<'py> IsGeometryNode<'py> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> IsNodeInternal<'py> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> IsNode<'py> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> GeometryNodeSetGreasePencilColor<'py> {
-    pub fn get_mode(&self) -> PyResult<GeometryNodeSetGreasePencilColorMode> {
+    /// Set the color and opacity for strokes or fills.
+    pub fn get_mode(&self) -> PyResult<NodeGreasePencilStrokeTypeItems> {
         let x = self.bound().getattr(intern!(self.bound().py(), "mode"))?;
         x.extract()
     }
-    pub fn set_mode(&self, v: GeometryNodeSetGreasePencilColorMode) -> PyResult<()> {
+    /// Set the color and opacity for strokes or fills.
+    pub fn set_mode(&self, v: NodeGreasePencilStrokeTypeItems) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "mode"), v)
     }
 }
@@ -56,6 +58,18 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGreasePencilColorInputNodeSo
     }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum GeometryNodeSetGreasePencilColorInputNodeSocketMenu {
+    Mode,
+}
+impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGreasePencilColorInputNodeSocketMenu {
+    type SocketType = NodeSocketMenu<'py>;
+    fn socket_index(self) -> usize {
+        match self {
+            Self::Mode => 2,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum GeometryNodeSetGreasePencilColorInputNodeSocketColor {
     Color,
 }
@@ -63,7 +77,7 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGreasePencilColorInputNodeSo
     type SocketType = NodeSocketColor<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Color => 2,
+            Self::Color => 3,
         }
     }
 }
@@ -75,7 +89,7 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGreasePencilColorInputNodeSo
     type SocketType = NodeSocketFloat<'py>;
     fn socket_index(self) -> usize {
         match self {
-            Self::Opacity => 3,
+            Self::Opacity => 4,
         }
     }
 }
@@ -93,6 +107,7 @@ impl<'py> IndexedNodeSocket<'py> for GeometryNodeSetGreasePencilColorOutputNodeS
 }
 impl<'py> HasInputSocket<'py, GeometryNodeSetGreasePencilColorInputNodeSocketGeometry> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeSetGreasePencilColorInputNodeSocketBool> for GeometryNodeSetGreasePencilColor<'py> {}
+impl<'py> HasInputSocket<'py, GeometryNodeSetGreasePencilColorInputNodeSocketMenu> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeSetGreasePencilColorInputNodeSocketColor> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> HasInputSocket<'py, GeometryNodeSetGreasePencilColorInputNodeSocketFloat> for GeometryNodeSetGreasePencilColor<'py> {}
 impl<'py> HasOutputSocket<'py, GeometryNodeSetGreasePencilColorOutputNodeSocketGeometry> for GeometryNodeSetGreasePencilColor<'py> {}

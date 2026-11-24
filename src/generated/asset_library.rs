@@ -29,4 +29,12 @@ impl<'py> AssetLibrary<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "is_editable"))?;
         x.extract()
     }
+    /// The preferences entry defining this library, if there is one.
+    pub fn get_user_library(&self) -> PyResult<SomeUserAssetLibrary<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "user_library"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.user_library: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
 }

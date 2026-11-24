@@ -522,6 +522,15 @@ impl<'py> BrushGpencilSettings<'py> {
     pub fn set_use_settings_stabilizer(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_settings_stabilizer"), v)
     }
+    /// Create a cyclic stroke.
+    pub fn get_use_cyclic_stroke(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_cyclic_stroke"))?;
+        x.extract()
+    }
+    /// Create a cyclic stroke.
+    pub fn set_use_cyclic_stroke(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_cyclic_stroke"), v)
+    }
     /// Eraser Mode.
     pub fn get_eraser_mode(&self) -> PyResult<BrushGpencilSettingsEraserMode> {
         let x = self.bound().getattr(intern!(self.bound().py(), "eraser_mode"))?;

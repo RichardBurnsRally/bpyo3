@@ -218,6 +218,14 @@ impl<'py> WindowManager<'py> {
         let x = self.bound().getattr(intern!(self.bound().py(), "keyconfigs"))?;
         x.extract()
     }
+    /// Read-only access to the undo stack.
+    pub fn get_undo_stack(&self) -> PyResult<UndoStack<'py>> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "undo_stack"))?;
+        if x.is_none() {
+            return Err(PyValueError::new_err(format!("{}.undo_stack: unexpected None for non-nullable property", Self::PYTHON_TYPE)));
+        }
+        x.extract()
+    }
     pub fn get_xr_session_settings(&self) -> PyResult<XrSessionSettings<'py>> {
         let x = self.bound().getattr(intern!(self.bound().py(), "xr_session_settings"))?;
         if x.is_none() {
@@ -440,6 +448,34 @@ impl<'py> WindowManager<'py> {
         );
         let result = self.bound().call_method(intern!(py, "progress_end"), args, None)?;
         Ok(())
+    }
+    /// Attempt to activate an button referencing an RNA property. If any other button in the screen is active, it will be deactivated.
+    pub fn try_activate_rna_button(
+        &self,
+        region: &Region<'py>,
+        data: &AnyType<'py>,
+        property: &str,
+        state: WindowManagerTryActivateRnaButtonState,
+        warp_cursor_at_button: Option<bool>,
+        index: Option<i32>,
+    ) -> PyResult<[i32; 2]>
+    {
+        let py = self.bound().py();
+        let args = (
+            region,
+            data,
+            property,
+            state,
+        );
+        let kwargs = PyDict::new(py);
+        if let Some(v) = warp_cursor_at_button {
+            kwargs.set_item(intern!(py, "warp_cursor_at_button"), v)?;
+        }
+        if let Some(v) = index {
+            kwargs.set_item(intern!(py, "index"), v)?;
+        }
+        let result = self.bound().call_method(intern!(py, "try_activate_rna_button"), args, Some(&kwargs))?;
+        Ok(result.extract()?)
     }
     /// print_undo_steps.
     pub fn print_undo_steps(

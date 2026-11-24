@@ -328,6 +328,15 @@ impl<'py> ToolSettings<'py> {
     pub fn set_use_transform_skip_children(&self, v: bool) -> PyResult<()> {
         self.bound().setattr(intern!(self.bound().py(), "use_transform_skip_children"), v)
     }
+    /// Transform sculpt pivot, while leaving the shape in place.
+    pub fn get_use_transform_data_pivot(&self) -> PyResult<bool> {
+        let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_data_pivot"))?;
+        x.extract()
+    }
+    /// Transform sculpt pivot, while leaving the shape in place.
+    pub fn set_use_transform_data_pivot(&self, v: bool) -> PyResult<()> {
+        self.bound().setattr(intern!(self.bound().py(), "use_transform_data_pivot"), v)
+    }
     /// Correct data such as UVs and color attributes when transforming.
     pub fn get_use_transform_correct_face_attributes(&self) -> PyResult<bool> {
         let x = self.bound().getattr(intern!(self.bound().py(), "use_transform_correct_face_attributes"))?;
